@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Câu của Neville</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#11386b; --ink-soft:#2c5791; --muted:#4a74a8;
+        --accent:#0f7ae5; --accent-deep:#0a5fc0; --accent-soft:#d9efff;
+        --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.82);
+        --glass-border:rgba(255,255,255,.9);
+        --shadow:0 18px 40px rgba(20,95,180,.18), 0 4px 14px rgba(20,95,180,.12);
+        --shadow-sm:0 8px 22px rgba(20,95,180,.16);
+        --heart:#ff5b8f; --sidebar-bg:rgba(240,249,255,.78);
+        --quote-size:1.07rem;
+        --radius:26px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --ink:#eaf4ff; --ink-soft:#c9e2ff; --muted:#a9c8ee;
+          --accent:#4db2ff; --accent-deep:#2b8fe8; --accent-soft:rgba(77,178,255,.18);
+          --glass:rgba(13,44,92,.58); --glass-strong:rgba(16,52,106,.78);
+          --glass-border:rgba(150,205,255,.35);
+          --shadow:0 18px 40px rgba(0,0,0,.38), 0 4px 14px rgba(0,0,0,.3);
+          --shadow-sm:0 8px 22px rgba(0,0,0,.34); --sidebar-bg:rgba(10,38,82,.82);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; color:var(--ink);
+        font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:
+          radial-gradient(900px 520px at 85% -10%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%),
+          radial-gradient(700px 480px at -10% 22%, rgba(125,211,252,.55), rgba(125,211,252,0) 62%),
+          linear-gradient(165deg,#e8f7ff 0%,#bfe6ff 34%,#8fc9ff 68%,#6db1fb 100%);
+        background-attachment:fixed;
+        min-height:100vh;
+        -webkit-font-smoothing:antialiased;
+      }
+      @media (prefers-color-scheme: dark){
+        body{
+          background:
+            radial-gradient(900px 520px at 85% -10%, rgba(77,178,255,.28), rgba(77,178,255,0) 60%),
+            radial-gradient(700px 480px at -10% 22%, rgba(37,99,235,.35), rgba(37,99,235,0) 62%),
+            linear-gradient(165deg,#0a2450 0%,#081c42 40%,#061633 72%,#040f28 100%);
+          background-attachment:fixed;
+        }
+      }
+      .sky-decor{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+      .sky-decor svg{ position:absolute; }
+      .cloud{ opacity:.55; filter:drop-shadow(0 10px 18px rgba(30,110,200,.18)); }
+      @media (prefers-color-scheme: dark){ .cloud{ opacity:.16; } }
+      .sparkle{ opacity:.85; animation:twinkle 3.2s ease-in-out infinite; }
+      .sparkle.s2{ animation-delay:1.1s; } .sparkle.s3{ animation-delay:2s; }
+      @keyframes twinkle{ 0%,100%{ transform:scale(.82) rotate(0deg); opacity:.45;} 50%{ transform:scale(1.12) rotate(14deg); opacity:1;} }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .sparkle{ animation:none; }
+        *{ transition:none !important; }
+      }
+      .wrap{ position:relative; z-index:1; flex:1 1 auto; min-width:0; width:100%; max-width:1180px; margin:0 auto; padding:18px 20px 56px; }
+      @media (min-width:760px){ .wrap{ padding:26px 32px 72px; } }
+
+      /* ---------- Hero ---------- */
+      .hero{ text-align:center; padding:10px 6px 22px; position:relative; }
+      .hero h1{
+        font-family:"Baloo 2","Be Vietnam Pro",sans-serif; font-weight:800;
+        font-size:clamp(1.95rem,5vw,2.9rem); line-height:1.14; margin:0 0 9px; letter-spacing:.2px;
+        color:var(--ink);
+      }
+      .hero h1 .grad{
+        background:linear-gradient(92deg,#0369a1,#1d4ed8 55%,#0284c7);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+      }
+      @media (prefers-color-scheme: dark){
+        .hero h1 .grad{ background:linear-gradient(92deg,#7dd3fc,#93c5fd 55%,#bae6fd); -webkit-background-clip:text; background-clip:text; }
+      }
+      .hero p{ margin:0 auto; max-width:540px; color:var(--ink-soft); font-size:.97rem; line-height:1.65; }
+
+      /* ---------- Sidebar (thanh bên ẩn/hiện) ---------- */
+      .layout{ position:relative; display:flex; align-items:stretch; min-height:100vh; min-height:100dvh; }
+      .sidebar{
+        flex:0 0 308px; width:308px; position:sticky; top:0; height:100vh; height:100dvh;
+        overflow-y:auto; overscroll-behavior:contain; z-index:40;
+        background:linear-gradient(180deg, var(--sidebar-bg), var(--glass));
+        border-right:1px solid var(--glass-border);
+        backdrop-filter:blur(22px) saturate(1.5); -webkit-backdrop-filter:blur(22px) saturate(1.5);
+        box-shadow:14px 0 34px rgba(20,95,180,.14), inset -1px 0 0 rgba(255,255,255,.55);
+        padding:18px 18px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        scrollbar-width:thin;
+      }
+      body.sidebar-hidden .sidebar{
+        margin-left:-308px; visibility:hidden;
+      }
+      .sidebar-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:13px; }
+      .sidebar-title{ font-family:"Baloo 2","Be Vietnam Pro",sans-serif; font-weight:800; font-size:1.04rem; white-space:nowrap; color:var(--ink); display:inline-flex; align-items:center; gap:8px; }
+      .sidebar-title svg{ color:#f59e0b; flex:0 0 auto; }
+      .btn-sidebar-hide{
+        flex:0 0 auto; min-height:40px; cursor:pointer; border-radius:999px;
+        border:1.5px solid rgba(96,165,250,.55); background:var(--glass-strong); color:var(--ink-soft);
+        font:inherit; font-weight:700; font-size:.86rem; padding:7px 13px;
+        display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 3px 10px rgba(20,95,180,.12);
+        transition:transform .13s ease;
+      }
+      .btn-sidebar-hide:hover{ transform:translateY(-1px); }
+      .btn-sidebar-open{
+        position:fixed; top:8px; left:8px; z-index:55;
+        width:40px; height:40px; min-height:40px; padding:0; cursor:pointer;
+        border:none; border-radius:50%; background:transparent; color:var(--ink-soft);
+        display:inline-flex; align-items:center; justify-content:center;
+        opacity:0; pointer-events:none;
+      }
+      .btn-sidebar-open::before{
+        content:""; position:absolute; inset:5px; border-radius:50%;
+        border:1px solid rgba(96,165,250,.4);
+        background:rgba(255,255,255,.45);
+        backdrop-filter:blur(10px) saturate(1.4); -webkit-backdrop-filter:blur(10px) saturate(1.4);
+        box-shadow:0 2px 8px rgba(20,95,180,.12), inset 0 1px 0 rgba(255,255,255,.8);
+      }
+      @media (prefers-color-scheme: dark){
+        .btn-sidebar-open::before{ background:rgba(16,52,106,.45); border-color:rgba(150,205,255,.3); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+      }
+      .btn-sidebar-open svg{ position:relative; opacity:.75; }
+      body.sidebar-hidden .btn-sidebar-open{ opacity:1; pointer-events:auto; }
+      .filter-dot{
+        position:absolute; top:5px; right:5px; width:8px; height:8px; border-radius:50%;
+        background:var(--heart); border:1.5px solid #fff; display:none;
+      }
+      .filter-dot.show{ display:block; }
+      .sidebar-backdrop{
+        position:fixed; inset:0; z-index:65; background:rgba(8,42,92,.42);
+        backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+      }
+      .sidebar-backdrop[hidden]{ display:none; }
+      @media (min-width:821px){ .sidebar-backdrop{ display:none !important; } }
+      .side-section{ margin-top:16px; }
+      .side-label{ display:block; font-size:.84rem; font-weight:700; color:var(--muted); margin:0 2px 7px; letter-spacing:.2px; }
+      .search-box{ position:relative; }
+      .search-box > svg{ position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+      .search-box input{
+        width:100%; height:46px; border-radius:999px; border:1.5px solid rgba(96,165,250,.45);
+        background:var(--glass-strong); color:var(--ink);
+        font:inherit; font-size:1rem; padding:0 42px 0 44px; outline:none;
+        box-shadow:inset 0 2px 6px rgba(20,95,180,.08), inset 0 1px 0 rgba(255,255,255,.9);
+      }
+      .search-box input::placeholder{ color:var(--muted); }
+      .search-box input::-webkit-search-cancel-button{ display:none; }
+      .search-box input:focus{ border-color:var(--accent); box-shadow:0 0 0 4px rgba(56,189,248,.28); }
+      .search-clear{
+        position:absolute; right:6px; top:50%; transform:translateY(-50%);
+        width:36px; height:36px; min-height:36px; border:none; border-radius:50%;
+        background:var(--accent-soft); color:var(--ink-soft); font-size:1rem; cursor:pointer;
+        display:none; align-items:center; justify-content:center; line-height:1;
+      }
+      .search-clear.show{ display:flex; }
+      .btn-random{
+        width:100%; height:48px; border:none; cursor:pointer; border-radius:999px;
+        padding:0 18px; font:inherit; font-weight:700; font-size:1rem; color:#fff; white-space:nowrap;
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        background:linear-gradient(180deg,#4cc3ff 0%,#1493f0 48%,#0a6fd6 100%);
+        box-shadow:0 10px 24px rgba(10,111,214,.42), inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -3px 8px rgba(4,70,150,.35);
+        transition:transform .15s ease, box-shadow .15s ease;
+      }
+      .sidebar .btn-random{ margin-top:12px; }
+      .btn-random:hover{ transform:translateY(-1.5px); box-shadow:0 14px 30px rgba(10,111,214,.48), inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 -3px 8px rgba(4,70,150,.35); }
+      .btn-random:active{ transform:translateY(0) scale(.98); }
+      .empty .btn-random{ width:auto; padding:0 24px; }
+      .chips{ display:flex; flex-direction:column; gap:6px; }
+      .chip{
+        width:100%; text-align:left;
+        border:1.5px solid rgba(96,165,250,.5); background:var(--glass-strong); color:var(--ink-soft);
+        border-radius:16px; padding:8px 13px; min-height:42px; font:inherit; font-size:.93rem; font-weight:600;
+        cursor:pointer; display:flex; align-items:center; gap:8px;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 3px 10px rgba(20,95,180,.1);
+        transition:transform .13s ease, background .13s ease, color .13s ease;
+      }
+      .chip .n{ margin-left:auto; font-size:.74rem; font-weight:700; background:var(--accent-soft); color:var(--accent-deep); border-radius:999px; padding:2px 8px; flex:0 0 auto; }
+      @media (prefers-color-scheme: dark){ .chip .n{ color:#bfe3ff; } }
+      .chip:hover{ transform:translateX(2px); }
+      .chip[aria-pressed="true"]{
+        background:linear-gradient(180deg,#4cc3ff,#0f7ae5 60%,#0a63c4); color:#fff; border-color:transparent;
+        box-shadow:0 8px 20px rgba(10,111,214,.4), inset 0 1.5px 0 rgba(255,255,255,.7);
+      }
+      .chip[aria-pressed="true"] .n{ background:rgba(255,255,255,.28); color:#fff; }
+      .chip .heart-ic{ color:var(--heart); display:inline-flex; flex:0 0 auto; }
+      .chip[aria-pressed="true"] .heart-ic{ color:#ffd3e2; }
+      .lecture-select{
+        width:100%; min-width:0; height:46px; border-radius:16px; cursor:pointer;
+        border:1.5px solid rgba(96,165,250,.45); background:var(--glass-strong); color:var(--ink);
+        font:inherit; font-size:.93rem; font-weight:600; padding:0 14px; outline:none;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+      }
+      .lecture-select:focus{ border-color:var(--accent); box-shadow:0 0 0 4px rgba(56,189,248,.28); }
+      .segmented{
+        display:flex; width:100%; background:rgba(147,197,253,.28); border:1px solid rgba(96,165,250,.4);
+        border-radius:999px; padding:4px; gap:2px; box-shadow:inset 0 2px 6px rgba(20,95,180,.14);
+      }
+      @media (prefers-color-scheme: dark){ .segmented{ background:rgba(30,80,150,.4); } }
+      .segmented button{
+        flex:1 1 0; border:none; background:transparent; color:var(--ink-soft); font:inherit; font-weight:700; font-size:.9rem;
+        border-radius:999px; padding:8px 8px; min-height:42px; white-space:nowrap; cursor:pointer; transition:all .15s ease;
+        display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      }
+      .segmented button[aria-pressed="true"]{
+        background:linear-gradient(180deg,#ffffff,#e3f2ff); color:var(--accent-deep);
+        box-shadow:0 4px 12px rgba(20,95,180,.25), inset 0 1px 0 #fff;
+      }
+      @media (prefers-color-scheme: dark){
+        .segmented button[aria-pressed="true"]{ background:linear-gradient(180deg,#2b6cb8,#1d5296); color:#eaf4ff; box-shadow:0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+      }
+      .font-tools{ display:flex; align-items:center; gap:8px; }
+      .font-tools .side-label{ margin:0 auto 0 2px; }
+      .font-btn{
+        width:42px; height:42px; min-height:42px; border-radius:50%; cursor:pointer; flex:0 0 auto;
+        border:1.5px solid rgba(96,165,250,.5); background:var(--glass-strong); color:var(--ink-soft);
+        font:inherit; font-weight:800; display:flex; align-items:center; justify-content:center;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 3px 10px rgba(20,95,180,.12);
+        transition:transform .13s ease;
+      }
+      .font-btn:hover{ transform:translateY(-1px); }
+      .font-btn:disabled{ opacity:.4; cursor:default; transform:none; }
+      .count-line{
+        text-align:center; color:var(--ink-soft); font-size:.9rem; font-weight:600; line-height:1.6;
+        margin:18px 0 0; padding:11px 10px; border-radius:16px;
+        background:var(--glass); border:1px dashed rgba(96,165,250,.5);
+      }
+      .count-line b{ color:var(--accent-deep); }
+      @media (prefers-color-scheme: dark){ .count-line b{ color:#8fd0ff; } }
+      button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible{
+        outline:3px solid rgba(56,189,248,.75); outline-offset:2px;
+      }
+
+      /* ---------- Cards ---------- */
+      .grid{ display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
+      @media (min-width:680px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (min-width:1280px){ .grid{ grid-template-columns:repeat(3,1fr); } }
+      .card{
+        position:relative; overflow:hidden;
+        background:var(--glass); border:1px solid var(--glass-border);
+        backdrop-filter:blur(18px) saturate(1.45); -webkit-backdrop-filter:blur(18px) saturate(1.45);
+        border-radius:var(--radius); box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
+        padding:22px 22px 18px;
+        transition:transform .18s ease, box-shadow .18s ease;
+      }
+      .card::before{
+        content:""; position:absolute; inset:0 0 auto 0; height:46%;
+        background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));
+        pointer-events:none; border-radius:var(--radius) var(--radius) 60% 60% / var(--radius) var(--radius) 34px 34px;
+      }
+      @media (prefers-color-scheme: dark){ .card::before{ background:linear-gradient(180deg,rgba(160,215,255,.16),rgba(160,215,255,0)); } }
+      .card:hover{ transform:translateY(-3px); }
+      .card.flash{ animation:flash 1.6s ease; }
+      @keyframes flash{ 0%{ box-shadow:0 0 0 0 rgba(56,189,248,.0), var(--shadow);} 25%{ box-shadow:0 0 0 6px rgba(56,189,248,.55), var(--shadow);} 100%{ box-shadow:0 0 0 0 rgba(56,189,248,0), var(--shadow);} }
+      .card-top{ position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+      .topic-tag{
+        display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:700;
+        color:var(--accent-deep); background:linear-gradient(180deg,#eaf7ff,#cfeaff);
+        border:1px solid rgba(96,165,250,.45); border-radius:999px; padding:5px 12px;
+        box-shadow:inset 0 1px 0 #fff;
+      }
+      @media (prefers-color-scheme: dark){ .topic-tag{ background:rgba(77,178,255,.16); color:#bfe3ff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); } }
+      .card-num{ font-family:"Baloo 2",sans-serif; font-weight:700; color:var(--muted); font-size:.92rem; }
+      .quote-mark{
+        font-family:"Lora",serif; font-size:2.6rem; line-height:.6; color:var(--accent);
+        opacity:.5; display:block; margin:2px 0 10px; position:relative;
+      }
+      .quote-text{
+        position:relative; margin:0; font-family:"Lora","Be Vietnam Pro",serif; font-weight:500;
+        font-size:var(--quote-size); line-height:1.78; color:var(--ink);
+      }
+      .card-meta{ position:relative; margin-top:16px; padding-top:14px; border-top:1.5px dashed rgba(96,165,250,.4); }
+      .lecture-name{ font-weight:700; font-size:.95rem; color:var(--ink); }
+      .lecture-date{ color:var(--muted); font-size:.88rem; margin-top:2px; }
+      .card-actions{ position:relative; display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .action-btn{
+        display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:8px 15px;
+        border-radius:999px; border:1.5px solid rgba(96,165,250,.5); background:var(--glass-strong);
+        color:var(--ink-soft); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; text-decoration:none;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 3px 10px rgba(20,95,180,.1);
+        transition:transform .13s ease, background .13s ease;
+      }
+      .action-btn:hover{ transform:translateY(-1px); }
+      .action-btn:active{ transform:scale(.97); }
+      .action-btn.fav-on{ background:linear-gradient(180deg,#ffe3ee,#ffd0e1); border-color:rgba(255,91,143,.55); color:#c2185b; }
+      @media (prefers-color-scheme: dark){ .action-btn.fav-on{ background:rgba(255,91,143,.2); color:#ffb9d2; } }
+      .action-btn .heart-ic{ display:inline-flex; color:var(--heart); }
+      .action-btn.copied{ background:linear-gradient(180deg,#d8f7e3,#b9efcb); border-color:rgba(34,197,94,.5); color:#166534; }
+      @media (prefers-color-scheme: dark){ .action-btn.copied{ background:rgba(34,197,94,.2); color:#a7f3c4; } }
+
+      /* ---------- Reading mode ---------- */
+      .reader{ max-width:780px; margin:0 auto; }
+      .reader-card{
+        position:relative; overflow:hidden; text-align:center;
+        background:var(--glass); border:1px solid var(--glass-border);
+        backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5);
+        border-radius:34px; box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
+        padding:38px 26px 28px; touch-action:pan-y;
+      }
+      .reader-card::before{
+        content:""; position:absolute; inset:0 0 auto 0; height:42%;
+        background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+        pointer-events:none;
+      }
+      @media (prefers-color-scheme: dark){ .reader-card::before{ background:linear-gradient(180deg,rgba(160,215,255,.16),rgba(160,215,255,0)); } }
+      @media (min-width:680px){ .reader-card{ padding:52px 54px 36px; } }
+      .reader-pos{ position:relative; font-family:"Baloo 2",sans-serif; font-weight:700; color:var(--muted); font-size:1rem; letter-spacing:.4px; }
+      .reader .topic-tag{ margin-top:12px; position:relative; }
+      .reader .quote-mark{ margin:18px 0 12px; font-size:3.4rem; }
+      .reader .quote-text{ font-size:calc(var(--quote-size) * 1.28); line-height:1.82; }
+      .reader-meta{ position:relative; margin-top:24px; padding-top:18px; border-top:1.5px dashed rgba(96,165,250,.4); }
+      .reader-actions{ position:relative; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+      .reader-nav{ display:flex; gap:10px; justify-content:center; align-items:stretch; margin-top:18px; flex-wrap:wrap; }
+      .nav-btn{
+        flex:1 1 130px; max-width:210px; min-height:52px; border:none; cursor:pointer; border-radius:999px;
+        font:inherit; font-weight:700; font-size:1rem; color:#fff;
+        display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px;
+        background:linear-gradient(180deg,#4cc3ff 0%,#1493f0 48%,#0a6fd6 100%);
+        box-shadow:0 10px 24px rgba(10,111,214,.4), inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -3px 8px rgba(4,70,150,.35);
+        transition:transform .15s ease;
+      }
+      .nav-btn:hover{ transform:translateY(-1.5px); }
+      .nav-btn:active{ transform:scale(.98); }
+      .nav-btn.ghost{
+        background:var(--glass-strong); color:var(--ink-soft); border:1.5px solid rgba(96,165,250,.55);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 16px rgba(20,95,180,.16);
+      }
+      .reader-hint{ text-align:center; color:var(--muted); font-size:.88rem; margin-top:14px; }
+      .reader-card.pop{ animation:pop .38s ease; }
+      @keyframes pop{ 0%{ opacity:.25; transform:translateY(10px) scale(.99);} 100%{ opacity:1; transform:none;} }
+
+      /* ---------- Empty / footer / toast ---------- */
+      .empty{
+        max-width:520px; margin:10px auto 0; text-align:center;
+        background:var(--glass); border:1px solid var(--glass-border);
+        backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+        border-radius:var(--radius); box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
+        padding:40px 28px 34px;
+      }
+      .empty h2{ font-family:"Baloo 2",sans-serif; margin:14px 0 8px; font-size:1.5rem; }
+      .empty p{ color:var(--ink-soft); line-height:1.65; margin:0 0 20px; }
+      .footer-note{ text-align:center; color:var(--ink-soft); font-size:.92rem; line-height:1.7; margin:38px auto 0; max-width:560px; }
+      .toast{
+        position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform:translate(-50%, 20px); z-index:80; opacity:0; pointer-events:none;
+        background:linear-gradient(180deg,#1d8bf0,#0a63c4); color:#fff; font-weight:700; font-size:.95rem;
+        border-radius:999px; padding:13px 24px; box-shadow:0 14px 34px rgba(10,99,196,.45), inset 0 1.5px 0 rgba(255,255,255,.6);
+        transition:opacity .25s ease, transform .25s ease; max-width:calc(100vw - 32px); text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translate(-50%,0); }
+      .hidden{ display:none !important; }
+      @media (max-width:820px){
+        .sidebar{
+          position:fixed; top:0; left:0; bottom:0; height:100dvh;
+          width:min(322px,87vw); flex:none; z-index:70;
+          border-radius:0 26px 26px 0;
+          box-shadow:22px 0 44px rgba(8,50,110,.32), inset -1px 0 0 rgba(255,255,255,.55);
+          transform:translateX(-106%); visibility:hidden;
+        }
+        body.sidebar-open .sidebar{ transform:none; visibility:visible; }
+        body.sidebar-hidden .sidebar{ margin-left:0; }
+        body:not(.sidebar-open) .btn-sidebar-open{ opacity:1; pointer-events:auto; }
+        .btn-sidebar-open{ top:8px; left:8px; }
+      }
+      @media (max-width:679px){
+        .wrap{ padding:14px 14px 48px; }
+        .hero{ padding:44px 2px 18px; }
+        .hero h1{ font-size:2.05rem; }
+        .hero p{ font-size:.92rem; }
+        .search-box input{ font-size:.97rem; }
+        .chip{ font-size:.91rem; }
+        .card{ padding:19px 18px 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky-decor" aria-hidden="true">
+      <svg class="cloud" style="top:26px;left:-30px" width="220" height="90" viewBox="0 0 220 90"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="58" ry="26"/><ellipse cx="122" cy="46" rx="48" ry="32"/><ellipse cx="164" cy="64" rx="44" ry="22"/></g></svg>
+      <svg class="cloud" style="top:120px;right:-44px" width="260" height="104" viewBox="0 0 220 90"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="58" ry="26"/><ellipse cx="122" cy="46" rx="48" ry="32"/><ellipse cx="164" cy="64" rx="44" ry="22"/></g></svg>
+      <svg class="cloud" style="bottom:60px;left:-56px" width="240" height="98" viewBox="0 0 220 90"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="58" ry="26"/><ellipse cx="122" cy="46" rx="48" ry="32"/><ellipse cx="164" cy="64" rx="44" ry="22"/></g></svg>
+      <svg class="sparkle" style="top:64px;left:12%" width="26" height="26" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+      <svg class="sparkle s2" style="top:150px;right:9%" width="20" height="20" viewBox="0 0 24 24"><path fill="#e0f2fe" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+      <svg class="sparkle s3" style="top:46%;left:4%" width="18" height="18" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+      <svg class="sparkle s2" style="bottom:18%;right:5%" width="24" height="24" viewBox="0 0 24 24"><path fill="#ffffff" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+    </div>
+
+    <button class="btn-sidebar-open" id="btnSidebarOpen" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Mở thanh bên" title="Mở thanh bên">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="filter-dot" id="filterDot" aria-hidden="true"></span>
+    </button>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden aria-hidden="true"></div>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Thanh bên tìm, lọc và hiển thị">
+        <div class="sidebar-head">
+          <span class="sidebar-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+            Tìm &amp; lọc câu
+          </span>
+          <button class="btn-sidebar-hide" id="btnSidebarHide" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Ẩn thanh bên">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+            Ẩn thanh bên
+          </button>
+        </div>
+
+        <div class="search-box" role="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm câu…" aria-label="Tìm câu" autocomplete="off" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Xóa chữ tìm kiếm">✕</button>
+        </div>
+        <button class="btn-random" id="btnRandom" type="button" aria-label="Cho chị một câu">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>
+          Cho chị một câu
+        </button>
+
+        <div class="side-section">
+          <span class="side-label">Chủ đề</span>
+          <div class="chips" id="topicChips" role="group" aria-label="Lọc theo chủ đề"></div>
+        </div>
+
+        <div class="side-section">
+          <label class="side-label" for="lectureSelect">Bài giảng</label>
+          <select class="lecture-select" id="lectureSelect" aria-label="Lọc theo bài giảng"></select>
+        </div>
+
+        <div class="side-section">
+          <span class="side-label">Cách xem</span>
+          <div class="segmented" role="group" aria-label="Chế độ xem">
+            <button type="button" id="modeCards" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
+              Thẻ
+            </button>
+            <button type="button" id="modeReader" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2z"/><path d="M12 6v14"/></svg>
+              Đọc từng câu
+            </button>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="font-tools" role="group" aria-label="Cỡ chữ">
+            <span class="side-label">Cỡ chữ</span>
+            <button class="font-btn" id="fontDown" type="button" aria-label="Giảm cỡ chữ" style="font-size:.82rem">A−</button>
+            <button class="font-btn" id="fontUp" type="button" aria-label="Tăng cỡ chữ" style="font-size:1.08rem">A+</button>
+          </div>
+        </div>
+
+        <p class="count-line" id="countLine" aria-live="polite"></p>
+      </aside>
+
+      <div class="wrap">
+        <header class="hero">
+          <h1>Giả định rồi, <span class="grad">để yên thôi chị.</span></h1>
+          <p>Chị mở thanh bên để tìm câu, lọc theo chủ đề hay bài giảng — tìm không dấu cũng ra.</p>
+        </header>
+
+
+      <main>
+        <section id="cardsView" aria-label="Danh sách câu">
+          <div class="grid" id="grid"></div>
+        </section>
+
+        <section id="readerView" class="reader hidden" aria-label="Đọc từng câu">
+          <div class="reader-card" id="readerCard"></div>
+          <div class="reader-nav">
+            <button class="nav-btn ghost" id="btnPrev" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+              Câu trước
+            </button>
+            <button class="nav-btn ghost" id="btnShuffle" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l10 10h4m0 0-3-3m3 3-3 3M3 17h4l2.5-2.5M13.5 9.5 17 6h4m0 0-3-3m3 3-3 3"/></svg>
+              Xáo trộn
+            </button>
+            <button class="nav-btn" id="btnNext" type="button">
+              Câu sau
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="reader-hint">Chị vuốt ngang trên thẻ, hoặc bấm phím ← → trên máy tính để chuyển câu nha.</p>
+        </section>
+
+        <section id="emptyView" class="empty hidden" aria-label="Không tìm thấy câu">
+          <svg width="120" height="64" viewBox="0 0 220 110" aria-hidden="true" style="margin:0 auto;display:block"><g fill="#ffffff" opacity=".95"><ellipse cx="72" cy="76" rx="58" ry="27"/><ellipse cx="124" cy="56" rx="48" ry="34"/><ellipse cx="166" cy="78" rx="44" ry="23"/></g><path fill="#f59e0b" d="M178 6c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9z"/><circle cx="104" cy="66" r="4" fill="#11386b"/><circle cx="136" cy="66" r="4" fill="#11386b"/><path d="M112 80c4 4 12 4 16 0" fill="none" stroke="#11386b" stroke-width="4" stroke-linecap="round"/></svg>
+          <h2>Chưa thấy câu nào khớp hết chị ơi</h2>
+          <p>Chị thử gõ ngắn lại một chút, hoặc xóa bộ lọc để xem lại đủ 202 câu nha.</p>
+          <button class="btn-random" id="btnClearFilters" type="button">Xóa bộ lọc, xem tất cả</button>
+        </section>
+      </main>
+
+      <p class="footer-note">Mỗi thẻ đều có nút “Bài gốc” để chị mở bài giảng đọc thêm.<br />Đã giả định rồi thì không còn gì phải tranh cãi nữa.</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      var TOPICS = {
+        xong: "Đã xong rồi",
+        yen: "Để yên, đừng tranh cãi",
+        guong: "Thế giới là gương",
+        buoc: "Bước vào trạng thái",
+        bat: "Bất chấp giác quan",
+        ngoai: "Không nguyên nhân bên ngoài"
+      };
+      var LECTURES = {
+        behold: { name: "All That You Behold", date: "19/4/1969", url: "https://www.mynevillegoddard.com/lectures/all-that-you-behold" },
+        freedom: { name: "Freedom", date: "28/10/1968", url: "https://www.mynevillegoddard.com/lectures/freedom" },
+        noone: { name: "No One to Change but Self", date: "2/12/1961", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1961-12-02-no-one-to-change-but-self" },
+        faithful: { name: "Remain Faithful to Your Idea", date: "Bài 5 của Five Lessons", url: "https://archive.org/stream/NevilleGoddard002/remain_faithful_to_your_idea_djvu.txt" },
+        talent: { name: "God Given Talent", date: "31/5/1971", url: "https://www.nevillegoddard.wiki/lectures/archive/1971-05-31-god-given-talent/" },
+        hidden: { name: "The Hidden Cause", date: "28/3/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-03-28-the-hidden-cause/" },
+        mighty: { name: "The Four Mighty Ones", date: "1956", url: "https://www.mynevillegoddard.com/lectures/the-four-mighty-ones" },
+        hope: { name: "Hope Deferred", date: "11/12/1970", url: "https://www.nevillegoddard.info/collection/lectures/hope-deferred" },
+        causation: { name: "The Secret of Causation", date: "5/12/1969", url: "https://archive.org/stream/NevilleGoddard003/the_secret_of_causation_djvu.txt" },
+        imagining: { name: "Imagining Creates Reality", date: "3/6/1968", url: "https://thenevilleproject.org/l/imagining_creates_" },
+        liberty: { name: "The Perfect Law of Liberty", date: "2/4/1971", url: "https://www.nevillegoddard.wiki/lectures/archive/1971-04-02-the-perfect-law-of-liberty/" },
+        game: { name: "The Game of Life", date: "7/3/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-03-07-the-game-of-life/" },
+        summary: { name: "Summary", date: "29/1/1963", url: "https://www.nevillegoddard.wiki/lectures/archive/1963-01-29-summary/" },
+        answer: { name: "Live The Answer Now", date: "15/1/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-01-15-live-the-answer-now/" },
+        signs: { name: "Divine Signs", date: "1/5/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-05-01-divine-signs/" },
+        conviction: { name: "An Inner Conviction", date: "15/3/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-03-15-an-inner-conviction/" },
+        pattern: { name: "Follow the Pattern", date: "25/3/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-03-25-follow-the-pattern/" },
+        believe: { name: "If You Really Can Believe", date: "15/6/1970", url: "https://www.nevillegoddard.wiki/lectures/archive/1970-06-15-if-you-really-can-believe/" },
+        reality: { name: "I Am Reality Called Imagination", date: "không ghi ngày", url: "https://thenevilleproject.org/l/i_am_reality_called_imagination" },
+        cup: { name: "The Cup of Experience", date: "27/10/1967", url: "https://www.nevillegoddard.wiki/lectures/archive/1967-10-27-the-cup-of-experience/" },
+        secret: { name: "Secret of Imagination", date: "21/6/1971", url: "https://www.nevillegoddard.wiki/lectures/archive/1971-06-21-secret-of-imagination/" },
+        end: { name: "Live In The End", date: "19/7/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-07-19-live-in-the-end/" },
+        give: { name: "His To Give; Yours to Receive", date: "12/6/1970", url: "https://www.nevillegoddard.wiki/lectures/archive/1970-06-12-his-to-give-yours-to-receive/" },
+        believein: { name: "Believe It In", date: "6/10/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-10-06-believe-it-in/" },
+        feelingi: { name: "Changing the Feeling of “I”", date: "11/4/1964", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1964-04-11-changing-the-feeling-of-i" },
+        catchmood: { name: "Catch the Mood", date: "không ghi ngày", url: "https://thenevilleproject.org/l/catch_the_mood" },
+        innerconv: { name: "Control Your Inner Conversations", date: "26/4/1971", url: "https://www.nevillegoddard.wiki/lectures/archive/1971-04-26-control-your-inner-conversations/" },
+        factsoverflow: { name: "Facts Overflow the World", date: "19/11/1971", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1971-11-19-facts-overflow-the-world" },
+        fundamentals: { name: "Fundamentals", date: "mùa hè 1953", url: "https://www.nevillegoddard.wiki/lectures/archive/1953-00-00-fundamentals/" },
+        iamcause: { name: "I Am the Cause", date: "19/10/1969", url: "https://thenevilleproject.org/l/i_am_the_cause" },
+        imaginationlec: { name: "Imagination", date: "14/7/1969", url: "https://www.mynevillegoddard.com/lectures/imagination" },
+        mentaldiets: { name: "Mental Diets", date: "1955", url: "https://thenevilleproject.org/l/mental_diets" },
+        persistent: { name: "Persistent Assumption", date: "18/6/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-06-18-persistent-assumption/" },
+        perception: { name: "Perception", date: "26/4/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-04-26-perception/" },
+        pruning: { name: "The Pruning Shears of Revision", date: "1954", url: "https://www.nevillegoddard.wiki/lectures/archive/1954-00-00-the-pruning-shears-of-revision/" },
+        potters: { name: "The Potter's House", date: "không rõ ngày", url: "https://www.nevillegoddard.wiki/lectures/archive/0000-00-00-the-potter-s-house/" },
+        soundinvest: { name: "Sound Investments", date: "1953", url: "https://www.nevillegoddard.wiki/lectures/archive/1953-00-00-sound-investments/" },
+        whoami: { name: "Who Am I?", date: "6/5/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-05-06-who-am-i/" },
+        perfectimage: { name: "The Perfect Image", date: "11/4/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-04-11-the-perfect-image/" },
+        secondvision: { name: "The Second Vision", date: "11/9/1959", url: "https://www.nevillegoddard.wiki/lectures/archive/1959-09-11-the-second-vision/" },
+        feelingsecret: { name: "Feeling Is the Secret", date: "1944", url: "https://archive.org/stream/feeling-is-the-secret-neville-goddard/feeling-is-the-secret-neville-goddard_djvu.txt" },
+        powerawareness: { name: "The Power of Awareness", date: "1952", url: "https://archive.org/stream/NevilleGoddardWorkbooks/1952_the_power_of_awareness_djvu.txt" },
+        awakened: { name: "Awakened Imagination", date: "1954", url: "https://archive.org/stream/NevilleGoddardWorkbooks/1954_awakened_imagination_djvu.txt" },
+        lawpromise: { name: "The Law and the Promise", date: "1961", url: "https://archive.org/stream/MasteringSelf/TheLawAndThePromise_djvu.txt" },
+        outworld: { name: "Out of This World", date: "1949", url: "https://archive.org/stream/NevilleGoddardWorkbooks/1949_out_of_this_world_djvu.txt" },
+        freedomall: { name: "Freedom for All", date: "1942", url: "https://archive.org/stream/NevilleGoddardWorkbooks/1966_freedom_for_all_djvu.txt" },
+        atcommand: { name: "At Your Command", date: "1939", url: "https://archive.org/stream/NevilleGoddardWorkbooks/1939_at_your_command_djvu.txt" },
+        lawassumption: { name: "The Law of Assumption", date: "tháng 7/1951", url: "https://www.nevillegoddard.wiki/lectures/archive/1951-00-00-radio-talk-the-law-of-assumption/" },
+        consciousnessonly: { name: "Consciousness Is the Only Reality", date: "Bài 1, 1948", url: "https://thenevilleproject.org/l/lesson1" },
+        secretimagining: { name: "The Secret of Imagining", date: "1960", url: "https://thenevilleproject.org/l/1960_neville_goddard_lp_transcript_of_vinyl_record" },
+        assumptionsfact: { name: "Assumptions Harden Into Fact", date: "Bài 2, 1948", url: "https://archive.org/stream/NevilleGoddard001/assumptions_harden_into_facts_djvu.txt" },
+        thelaw: { name: "The Law", date: "1965", url: "https://thenevilleproject.org/l/the_law__" },
+        northstrip: { name: "North of the Strip", date: "24/11/1959", url: "https://thenevilleproject.org/l/north_of_the_strip" },
+        movementmind: { name: "A Movement of Mind", date: "24/11/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-11-24-a-movement-of-mind/" },
+        bewish: { name: "Be What You Wish, Be What You Believe", date: "tháng 7/1951", url: "https://thenevilleproject.org/l/radio_lectures_" },
+        affirmgreatness: { name: "Affirm the Reality of Your Own Greatness", date: "tháng 7/1951", url: "https://thenevilleproject.org/l/affirm_the_reality_of_your_own_greatness" },
+        brazen: { name: "Brazen Impudence", date: "27/9/1968", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1968-09-27-brazen-impudence" },
+        feeldeeply: { name: "Feel Deeply", date: "30/5/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-05-30-feel-deeply/" },
+        byimagination: { name: "By Imagination We Become", date: "tháng 7/1951", url: "https://www.nevillegoddard.wiki/lectures/archive/1951-00-00-radio-talk-by-imagination-we-become/" },
+        eternalstates: { name: "Eternal States", date: "9/9/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-09-09-eternal-states/" },
+        imagfulfills: { name: "Imagination Fulfills Its Self", date: "26/10/1968", url: "https://thenevilleproject.org/l/imagination_fulfills_itself" },
+        largerventure: { name: "The Larger Venture", date: "16/1/1964", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1964-01-16-the-larger-venture" },
+        identicalharvest: { name: "The Identical Harvest", date: "11/6/1962", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1962-06-11-the-identical-harvest" },
+        imagplusfaith: { name: "Imagination Plus Faith", date: "19/7/1971", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1971-07-19-imagination-plus-faith" },
+        howtouseimag: { name: "How to Use Your Imagination", date: "1955", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1955-how-to-use-your-imagination" },
+        qa1948: { name: "Questions and Answers", date: "1948", url: "https://www.mynevillegoddard.com/lectures/q-a-1948-lessons" },
+        steppicture: { name: "Step Into The Picture", date: "10/5/1971", url: "https://www.mynevillegoddard.com/lectures/step-into-the-picture" },
+        thesearch: { name: "The Search", date: "1946", url: "https://newthoughteditions.com/library/neville-goddard/the-search/the-search" },
+        primalstate: { name: "The Primal State", date: "4/12/1964", url: "https://thenevilleproject.org/l/the_primal_state" },
+        powerlaw: { name: "Power Called “The Law”", date: "21/4/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-04-21-power-called-the-law/" },
+        thesource: { name: "The Source", date: "14/10/1968", url: "https://www.nevillegoddard.wiki/lectures/archive/1968-10-14-the-source/" },
+        nofiction: { name: "There Is No Fiction", date: "7/6/1968", url: "https://thenevilleproject.org/l/there_is_no_fiction" },
+        wonderpower: { name: "Wonder Working Power", date: "3/2/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-02-03-wonder-working-power/" },
+        whatareyoudoing: { name: "What Are You Doing?", date: "30/10/1967", url: "https://www.mynevillegoddard.com/lectures/what-are-you-doing" },
+        thinkingfourth: { name: "Thinking Fourth-Dimensionally", date: "1948", url: "https://www.mynevillegoddard.com/lectures/thinking-fourth-dimensionally" },
+        faithfortune: { name: "Your Faith Is Your Fortune", date: "1941", url: "https://archive.org/stream/YourFaithIsYourFortune/Neville_Your_Faith_Is_Your_Fortune_djvu.txt" },
+        supremedominion: { name: "Your Supreme Dominion", date: "1953", url: "https://www.mynevillegoddard.com/lectures/your-supreme-dominion" },
+        threeprops: { name: "Three Propositions", date: "1954", url: "https://www.mynevillegoddard.com/lectures/three-propositions" },
+        meditation: { name: "Meditation", date: "tháng 7/1951", url: "https://gnosticlibrary.org/en/authors/neville-goddard/conferences/radio-lectures/" },
+        imaginingcreates: { name: "Imagining Creates", date: "3/6/1968", url: "https://archive.org/stream/NevilleGoddard002/imagining_creates_djvu.txt" },
+        artofdying: { name: "The Art of Dying", date: "23/3/1959", url: "https://www.mynevillegoddard.com/lectures/the-art-of-dying" },
+        fourfoldvision: { name: "Fourfold Vision", date: "26/1/1968", url: "https://www.mynevillegoddard.com/lectures/fourfold-vision" },
+        realbeliefs: { name: "Our Real Beliefs Are What We Live By", date: "21/5/1963", url: "https://www.nevillegoddard.info/collection/lectures/our-real-beliefs-are-what-we-live-by" },
+        nobarrier: { name: "No Other Barrier But Self", date: "không rõ năm", url: "https://www.nevillegoddard.info/collection/lectures/no-other-barrier-but-self" },
+        selfabandonment: { name: "Self Abandonment", date: "1/6/1970", url: "https://www.mynevillegoddard.com/lectures/self-abandonment" },
+        yoursfortaking: { name: "Yours for the Taking", date: "18/9/1967", url: "https://www.nevillegoddard.wiki/lectures/archive/1967-09-18-yours-for-the-taking/" },
+        creativepower: { name: "Your Creative Power", date: "29/10/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-10-29-your-creative-power" },
+        truth1951: { name: "Truth", date: "tháng 7/1951", url: "https://www.nevillegoddard.info/collection/lectures/truth" },
+        irememberwhen: { name: "I Remember When", date: "10/4/1968", url: "https://www.mynevillegoddard.com/lectures/i-remember-when" },
+        youdare: { name: "You Dare to Assume", date: "19/6/1970", url: "https://www.nevillegoddard.info/collection/lectures/you-dare-to-assume" },
+        occupant: { name: "Occupant or Inmate", date: "22/11/1966", url: "https://www.nevillegoddard.wiki/lectures/archive/1966-11-22-occupant-or-inmate/" },
+        loveendureth: { name: "Love Endureth", date: "không rõ ngày", url: "https://www.nevillegoddard.wiki/lectures/archive/0000-00-00-love-endureth/" },
+        fawcetts: { name: "Fawcett's Letter (Imaginism)", date: "22/9/1959", url: "https://www.nevillegoddard.info/collection/lectures/fawcetts-letter-imaginism" },
+        awakeningfaith: { name: "The Awakening of Faith", date: "28/11/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-11-28-the-awakening-of-faith/" },
+        heartdreamer: { name: "The Heart of the Dreamer", date: "1/12/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-12-01-the-heart-of-the-dreamer/" },
+        enterdream: { name: "Enter the Dream", date: "21/11/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-11-21-enter-the-dream/" },
+        spherewithin: { name: "The Sphere Within", date: "2/6/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-06-02-the-sphere-within/" },
+        preexistence: { name: "Pre-Existence", date: "16/7/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-07-16-pre-existence/" },
+        powerfulwords: { name: "All Powerful Human Words", date: "5/6/1970", url: "https://www.nevillegoddard.wiki/lectures/archive/1970-06-05-all-powerful-human-words/" },
+        trueforgiveness: { name: "True Forgiveness", date: "1/4/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-04-01-true-forgiveness/" },
+        mysterylife: { name: "The Mystery of Life", date: "12/12/1969", url: "https://www.nevillegoddard.wiki/lectures/archive/1969-12-12-the-mystery-of-life/" },
+        falsehood: { name: "Falsehood Is Prophetic", date: "8/1/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-01-08-falsehood-is-prophetic" },
+        innertalking: { name: "Inner Talking", date: "16/4/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-04-16-inner-talking" },
+        artimagining: { name: "The Art of Imagining", date: "11/5/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-05-11-the-art-of-imagining" },
+        humanimagination: { name: "The Human Imagination", date: "21/1/1966", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1966-01-21-the-human-imagination" },
+        attachment: { name: "Wonder-Working Power of Attachment", date: "23/4/1963", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1963-04-23-wonder-working-power-of-attachment" },
+        memorylec: { name: "Memory", date: "8/6/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-06-08-memory" },
+        moodfuture: { name: "Your Mood Decides Your Future", date: "21/5/1965", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1965-05-21-your-mood-decides-your-future" },
+        rearrangemind: { name: "Rearrange the Mind", date: "1972", url: "https://thenevilleproject.org/l/rearrange_the_mind" },
+        endsultimate: { name: "Ends, Ultimate and Temporary", date: "17/3/1972", url: "https://thenevilleproject.org/l/ends_ultimate_and_temporary" },
+        strongimagination: { name: "Strong Imagination", date: "1971", url: "https://www.nevillegoddard.info/collection/lectures/strong-imagination" },
+        invisiblelec: { name: "Invisible", date: "1971", url: "https://www.nevillegoddard.info/collection/lectures/invisible" },
+        dweller: { name: "The Dweller on the Threshold", date: "4/6/1971", url: "https://gnosticlibrary.org/en/authors/neville-goddard/conferences/the-dweller-on-the-threshold/" },
+        worldstage: { name: "The World Is a Stage", date: "1971", url: "https://thenevilleproject.org/l/the_world_is_a_stage" },
+        stormcalm: { name: "The Storm and the Calm", date: "28/10/1968", url: "https://newthoughteditions.com/library/neville-goddard/lectures/1968-10-28-the-storm-and-the-calm" },
+        statevision: { name: "The State of Vision", date: "26/2/1968", url: "https://www.nevillegoddard.info/collection/lectures/the-state-of-vision" },
+        testyourselves: { name: "Test Yourselves", date: "25/9/1967", url: "https://archive.org/stream/NevilleGoddard002/test_yourselves_djvu.txt" },
+        creationfaith: { name: "Creation and Faith", date: "20/5/1968", url: "https://www.nevillegoddard.info/collection/broome/creation-and-faith" },
+        imagrealman: { name: "Imagination, the Real Man", date: "21/6/1968", url: "https://www.nevillegoddard.info/collection/lectures/imagination-the-real-man" },
+        closingsummary: { name: "Closing Summary", date: "28/4/1967", url: "https://www.nevillegoddard.info/collection/lectures/closing-summary" },
+        qa1970: { name: "Questions and Answers", date: "15/7/1970", url: "https://www.mynevillegoddard.com/lectures/question-and-answer" },
+        ultimatesense: { name: "The Ultimate Sense", date: "20/6/1969", url: "https://www.mynevillegoddard.com/lectures/the-ultimate-sense" }
+      };
+      /* [bài giảng, chủ đề, câu] — đúng 202 câu chị đã gom */
+      var RAW = [
+        ["behold","guong","Mọi thứ bạn nhìn thấy, dù trông như ở bên ngoài, đều ở bên trong, và thế giới phàm trần này chỉ là cái bóng của nó. Nếu bạn bước vào một trạng thái trong tưởng tượng của mình và giả định nó là thật, thế giới bên ngoài sẽ đáp lại giả định của bạn, vì nó là cái bóng của bạn, mãi mãi làm chứng cho hoạt động tưởng tượng bên trong bạn."],
+        ["behold","xong","Đây không phải “ý chí” theo cách thế giới dùng từ ấy. Bạn không dùng ý chí ép một điều thành sự thật, mà bạn tưởng tượng nó và trở nên tin chắc bên trong rằng nó đã là như vậy."],
+        ["behold","buoc","Mọi vai có thể nghĩ ra giờ đều là thực tại trong bạn, nhưng bạn không cần kích hoạt nó. Tuy nhiên, bạn có thể bước vào một trạng thái và bằng hành động giả định đơn giản, kích hoạt trạng thái ấy, và không một quyền lực nào trên thế giới có thể ngăn sự đáp lại của nó."],
+        ["behold","guong","Khi bạn nhìn một tình huống như thứ ở bên ngoài mình, bạn sẽ mắc vào bóng của nó — vì mọi người đáp lại hành động tưởng tượng của bạn đều là bóng. Một cái bóng làm sao có thể là nguyên nhân trong thế giới của bạn được? Ngay khoảnh khắc bạn trao cho người khác quyền làm nguyên nhân, bạn đã chuyển cho họ quyền lực vốn thuộc về bạn. Người khác chỉ là bóng, làm chứng cho những hoạt động đang diễn ra trong bạn. Thế giới là tấm gương, mãi mãi phản chiếu điều bạn đang làm bên trong chính mình."],
+        ["behold","buoc","Bạn có thể đi từ đây tới tận cùng trái đất. Bạn có thể làm giường mình ở thiên đàng hay địa ngục; nhưng bạn vẫn sẽ nhận thức… nếu bạn sợ ở đây, bạn sẽ sợ ở đó."],
+        ["behold","yen","Satan là kẻ nghi ngờ. Chính hắn là kẻ nghi ngờ thực tại của những hành động tưởng tượng của bạn… nhưng bạn luôn đang tưởng tượng, vì tưởng tượng là quyền lực của thế giới."],
+        ["behold","xong","Thế giới không tạo ra nguyên nhân, nó chỉ đáp lại những hành động tưởng tượng của bạn… một giả định, dù sai, nếu kiên trì sẽ cứng lại thành sự thật. Khi bạn biết mình muốn gì, hãy giả định bạn đã có nó. Tin giả định của bạn là thật."],
+        ["freedom","ngoai","Giờ, đang mơ cuộc đời mình thành hiện hữu, bạn chiến đấu chống lại những kẻ trông như người khác, gọi họ là quỷ và Satan. Bạn ban cho thế giới bóng của mình quyền làm nguyên nhân, nhờ đó trở thành một con người bị chia cắt… Không có quỷ. Không có Satan. Không có tồn tại nào bên ngoài tưởng tượng con người tuyệt vời của chính bạn."],
+        ["noone","yen","Trước đây tôi nghĩ mình có thể thay đổi người khác bằng nỗ lực. Giờ tôi biết mình không thể thay đổi người khác trừ khi trước hết thay đổi chính mình… Thay vì cố thay đổi người khác bằng tranh cãi và vũ lực, hãy để tôi thăng lên trong ý thức tới một cấp độ cao hơn, và tôi sẽ tự động thay đổi người khác bằng cách thay đổi chính mình. Không có ai để thay đổi ngoài chính mình."],
+        ["faithful","bat","Đừng bao giờ chấp nhận gợi ý về sự thiếu thốn."],
+        ["faithful","guong","Bạn không thể tìm thấy nguyên nhân bên ngoài ý thức của chính mình. Thế giới của bạn là một tấm gương lớn, không ngừng nói cho bạn biết bạn là ai. Khi bạn gặp mọi người, họ nói cho bạn biết bằng hành vi của họ bạn là ai."],
+        ["faithful","yen","Đừng để ai nói với bạn rằng bạn phải vật lộn và đau khổ. Bạn không cần vật lộn để nhận ra mong muốn của mình."],
+        ["faithful","xong","Trách nhiệm làm cho điều bạn đã làm trở nên thật trong thế giới này không nằm trên vai bạn. Đừng bận tâm tới CÁCH NÀO, bạn đã giả định rằng nó đã xong, giả định có cách riêng của nó để tự khách quan hóa. Mọi trách nhiệm làm cho nó thành như vậy đều được gỡ khỏi bạn."],
+        ["faithful","xong","Hãy dành mọi sự chú ý cho giả định rằng điều đó là như vậy, vì mọi trách nhiệm làm cho nó thành như vậy đã hoàn toàn được gỡ khỏi vai bạn. Bạn không phải làm cho nó thành như vậy, nó ĐÃ là như vậy. Bạn chiếm lấy điều đã là sự thật, và bạn bước đi trong giả định rằng nó là như vậy, và theo cách bạn không biết, tôi không biết, không ai biết, nó trở nên khách quan trong thế giới của bạn."],
+        ["faithful","xong","Chỉ đơn giản giả định rằng việc đó đã xong, và đình chỉ lý trí, đình chỉ mọi lập luận của tâm trí ba chiều tỉnh thức. Mong muốn của bạn nằm ngoài tầm với của tâm trí ba chiều. Hãy giả định bạn là điều bạn muốn trở thành; bước đi như thể bạn là nó; và khi bạn giữ trung thành với giả định của mình — nó sẽ cứng lại thành sự thật."],
+        ["talent","yen","Lúc này, nó trông chỉ như một cái bóng, chỉ là bóng vì bạn chưa bước vào bản phác thảo. Khi bạn bước vào bản phác thảo, bản phác thảo mang thực tại khối và trở nên khách quan đối với bạn… Giờ, hãy để nó yên. Theo thời gian, vào đúng thời gian của nó, nó sẽ nở hoa và trở thành điều thế giới gọi là thực tại khách quan. Nó đã thật ngay khoảnh khắc bạn bước vào nó, vì bạn là thực tại."],
+        ["hidden","yen","Kiên trì cho tới khi bạn cảm thấy cảm giác rộn lên của thực tại, rồi buông nó ra và để cảnh ấy tự hoàn thành ở bên ngoài… Đừng nhặt nó lên để xem nó có đang lớn không; chỉ để nó yên, và nó sẽ lớn lên, nở hoa thành một sự thật vững chắc trong thế giới của bạn."],
+        ["mighty","ngoai","Sự chuyên chế lớn nhất trên thế giới là niềm tin vào nguyên nhân thứ cấp. Không có nguyên nhân thứ hai. Chỉ có nguyên nhân đầu tiên, và nguyên nhân của mọi thứ là Danh…"],
+        ["hope","xong","Tôi giả định tôi là người tôi muốn trở thành, rồi tôi nhìn thế giới để xác nhận. Và trong mắt tâm trí, tôi thấy một thế giới mà tôi buộc phải thấy nếu giả định của tôi là thật. Tôi còn làm gì nữa? Không gì cả. Đó là một hành động. Đó là một hành động tưởng tượng sáng tạo."],
+        ["hope","buoc","Không ai trên thế giới bị giam trong bất kỳ trạng thái nào. Người ta có thể quyết định trạng thái mình sẽ bước vào… Tôi có dám giả định tôi là nó, rồi nhìn thế giới, cho phép mình thấy nó như tôi buộc phải thấy nếu nó là thật không?"],
+        ["causation","yen","Thế giới là tưởng tượng con người bị đẩy ra ngoài. Không biết điều này, con người lừa chính mình, giết chính mình, tuyên chiến với chính mình… nhưng đừng để mình bị vẻ kinh hoàng của thế giới dọa nạt. Cứ để nó yên."],
+        ["causation","ngoai","Tôi nói với bạn: toàn bộ thế giới rộng lớn là người mơ cá nhân bị đẩy ra ngoài, và xung đột nằm bên trong chính người ấy, chứ không ở bên ngoài."],
+        ["imagining","guong","Nếu tưởng tượng tạo ra thực tại, khoảnh khắc hiện tại đang phô bày điều gì cũng không thật sự quan trọng. Nó chỉ có thể là hình ảnh bên ngoài của một hành động tưởng tượng nào đó. Tôi sẽ chặn hành động tưởng tượng ấy lại và thay đổi nó bên trong chính mình."],
+        ["imagining","bat","Hãy để tôi, không nhìn thế giới bên ngoài, định nghĩa chính mình như tôi muốn trở thành trong thế giới này, và sống nó như tôi muốn sống… Hãy để tôi tin nó mà không chờ bằng chứng của giác quan xác nhận."],
+        ["liberty","buoc","Tôi giả định tôi tự do, tôi đã được thả tự do. Bằng cách nào? Tôi không bận tâm. Ai đã làm cho nó xảy ra? Tôi không bận tâm. Tôi chỉ đơn giản dám giả định tôi tự do."],
+        ["liberty","bat","Dù ngày mai tôi đối mặt với những sự thật hiển nhiên của cuộc đời rằng tôi vẫn còn trong tù, điều đó vẫn không quan trọng. Tôi đã làm rồi, tôi đang làm, và tôi sẽ tiếp tục làm cho tới khi điều tôi đã làm được hiện ra hoàn toàn trong thế giới của tôi."],
+        ["game","buoc","Chính tâm trạng của bạn quyết định vận may của bạn, không phải vận may quyết định tâm trạng của bạn."],
+        ["game","xong","Sau khi bạn đã tập hợp trạng thái tâm trí của mình và để nó xảy ra bên trong, bạn không cần lặp lại hành động ấy… Tôi không lặp lại hành động một khi đã làm xong và cảm thấy nhẹ nhõm, vì tôi biết không còn gì nữa tôi cần làm."],
+        ["summary","buoc","Luôn ghi nhớ sự phân biệt giữa các trạng thái và người chiếm giữ trạng thái. Bạn là một being bất tử đang chiếm giữ một trạng thái. Trạng thái ấy có thể là nghèo, giàu, khỏe, bệnh… nhưng chúng chỉ là trạng thái. Chúng không thật sự định nghĩa bạn chút nào."],
+        ["summary","xong","Nó đã thật ngay khoảnh khắc tôi tin nó; khoảnh khắc ấy là hành động sáng tạo."],
+        ["answer","xong","Mọi sự thật đều là một giấc mơ đã trở nên nhìn thấy được, nên tôi mời bạn sống như thể giấc mơ của bạn đã là sự thật rồi!"],
+        ["answer","buoc","Nếu bạn có thể trở thành điều bạn muốn, sao không trở thành nó? Sao phải ngồi trong một trạng thái bạn không thích rồi tranh cãi, khi bạn có thể bước vào một trạng thái khác trong tưởng tượng?"],
+        ["signs","xong","Hãy tin bạn là người bạn muốn trở thành. Nắm lấy cảm giác bạn đã tới nơi rồi. Nhìn thế giới của bạn từ giả định đó, biết rằng nó là thật."],
+        ["signs","yen","Đừng tự giới hạn quyền năng sáng tạo của mình bằng cách quyết định đường đi nước bước để nó xảy ra… Đừng bận tâm bằng cách nào, khi nào, hay ở đâu, chỉ bận tâm tới cái kết."],
+        ["conviction","ngoai","Điều quan trọng không phải người khác nghĩ gì; điều bạn nghĩ mới quan trọng với bạn! Nếu bạn tạo một cảnh hàm ý mong muốn đã thành và ở trong đó cho tới khi có niềm tin nội tâm rằng nó là thật, người khác nghĩ gì thì có sao?"],
+        ["conviction","yen","Khi cảm giác chắc chắn ấy là của bạn, hãy buông nó ra. Đừng hỏi ai xem điều bạn làm đúng hay sai; bạn đã làm rồi, và đó là tất cả những gì cần thiết."],
+        ["pattern","bat","Hãy thực hành nghệ thuật này bằng cách dám giả định bạn là điều lý trí và giác quan phủ nhận bạn. Kiên trì, và tới mức bạn tự thuyết phục được mình về sự thật của nó, thế giới bên ngoài sẽ thay đổi, vì nó mãi mãi tuân theo niềm tin được chứa bên trong bạn."],
+        ["pattern","ngoai","Không có sự đối kháng nào ngoài sự đối kháng bạn tự tạo cho chính mình!"],
+        ["believe","bat","Hạn chế duy nhất đặt lên con người là khả năng tin điều lý trí của mình, giác quan của mình phủ nhận, chỉ vậy thôi. Không còn hạn chế nào khác."],
+        ["believe","bat","Tối nay bạn có thể tin bạn là điều mà lúc này mọi thứ đều phủ nhận không?… Bạn có kiên trì trong niềm tin ấy như thể nó là thật, và ngày mai bước đi như thể nó là thật không?"],
+        ["reality","buoc","Tôi phải bắt đầu bằng cảm giác tôi đã tới nơi rồi, tôi đã đạt mục tiêu rồi, và nắm lấy tâm trạng sẽ là của tôi nếu nó là thật. Rồi tôi mặc tâm trạng ấy. Nếu tôi mặc tâm trạng ấy như thể nó là thật, tôi sẽ nhận ra nó trong thế giới của mình."],
+        ["reality","bat","Đừng để lý trí và giác quan quyết định điều gì là có thể… Nếu bạn chấp nhận những sự thật của cuộc đời và để lý trí quyết định, bạn sẽ không bao giờ đi xa hơn nơi bạn đang đứng."],
+        ["cup","bat","Nếu bạn không thích câu trả lời của mình, hãy giả định bạn là người bạn muốn trở thành, sống ở nơi bạn muốn sống. Kiên trì trong giả định này và, dù bị giác quan và lý trí phủ nhận, nếu bạn kiên trì, mong muốn của bạn sẽ cứng lại thành sự thật."],
+        ["secret","bat","Tôi có dám giả định tôi chính xác là điều tôi muốn trở thành không? Tôi có dám giả định tôi đang ở nơi tôi muốn ở, dù lúc này lý trí phủ nhận, giác quan phủ nhận không? Nó có hiệu quả không? Nó chẳng tốn của bạn đồng nào. Thử đi!"],
+        ["secret","buoc","Bạn có thể tự đưa ra một ngàn lý do vì sao nó không thể thành. Ngài không hỏi lý do nào cả. Bạn có tưởng tượng được không? Ai có thể ngăn bạn tưởng tượng?"],
+        ["end","buoc","Tôi nên thật sự biết chính xác tôi muốn trở thành gì, và, khi khám phá điều tôi muốn trở thành đối nghịch với điều tôi dường như đang là, dám giả định tôi là nó! Và giả định của tôi, dù sai, nếu kiên trì, sẽ cứng lại thành sự thật."],
+        ["give","bat","Tất cả những gì bạn cần là giả định cảm giác mong muốn đã thành. Đó là tất cả những gì bạn cần làm… Dù lý trí phủ nhận, dù giác quan phủ nhận, đừng dao động trong giả định ấy."],
+        ["give","buoc","Giả định nó, mặc nó; nó sẽ tự hiện ra bên ngoài."],
+        ["believein","bat","Hãy nhận lấy điều bạn muốn ý thức ở đây và ngay bây giờ, và, dù tâm trí lý trí phủ nhận, giác quan phủ nhận, nếu bạn giả định nó với cảm giác, hoạt động bên trong của bạn sẽ tự khách quan hóa trong thế giới bên ngoài, vốn không gì khác hơn hoạt động tưởng tượng của bạn đã thành khách quan."],
+        ["believein","xong","Bạn không cần quảng bá điều mình muốn; bạn chỉ đơn giản giả định bạn đã có nó."],
+        ["feelingi","ngoai","Bất kỳ nỗ lực nào thay đổi thế giới bên ngoài trước khi thay đổi cấu trúc bên trong của tâm trí đều là lao động vô ích."],
+        ["feelingi","guong","Mô tả của bạn về thế giới là một lời thú nhận về cái tôi mà bạn không biết."],
+        ["catchmood","buoc","Trong tưởng tượng, tôi đi và chuẩn bị trạng thái. Tôi thật sự bước vào trạng thái, lấp đầy nó bằng chính sự hiện hữu của mình, và nhìn thế giới từ trạng thái đó. Tôi không nghĩ về nó; tôi nghĩ từ nó."],
+        ["catchmood","buoc","Nơi tôi thường quay về theo thói quen chính là nơi tôi ở. Tôi không cần ở đó."],
+        ["innerconv","guong","Lời nói bên trong là thứ bị đóng băng trong thế giới quanh ta. Toàn bộ thế giới rộng lớn này chỉ là lời nói bên trong đã đông cứng."],
+        ["innerconv","xong","Câu nói nào sẽ hàm ý rằng ngay bây giờ bạn là người bạn muốn trở thành?"],
+        ["factsoverflow","buoc","Vậy bạn bước vào một trạng thái. Nó chứa mọi thứ cần thiết để trạng thái ấy hiện ra bên ngoài. Hãy chọn trạng thái của bạn… một trạng thái đáng yêu… rồi đi thẳng vào trạng thái đó và ở trong đó."],
+        ["fundamentals","buoc","Ngay lúc này, hãy thử nhận ra trạng thái bên trong của bạn. Bạn đang đồng ý với những suy nghĩ nào? Bạn đang đồng nhất mình với những cảm giác nào? Bạn phải luôn cẩn thận xem mình đang ở đâu bên trong chính mình."],
+        ["fundamentals","buoc","Không ai có thể khác với con người hiện tại của mình trừ khi bắt đầu tách mình khỏi những phản ứng hiện tại và đồng nhất mình với mục tiêu của mình."],
+        ["iamcause","buoc","Bạn có thể đóng bất kỳ vai nào — dù là người giàu hay người nghèo, kẻ ăn xin hay kẻ trộm, người được biết đến hay người vô danh — một khi bạn biết chúng chỉ là những vai, chỉ là những trạng thái ý thức."],
+        ["iamcause","guong","Bạn có thích điều tấm gương phản chiếu lại cho bạn và điều hoàn cảnh của bạn nói với bạn không? Nếu đó không phải điều bạn muốn sống cùng, đừng chấp nhận nó. Thay vào đó, hãy nhìn vào tấm gương của tâm trí mình và giả định bạn là người bạn muốn trở thành."],
+        ["imaginationlec","ngoai","Tôi chỉ đơn giản biết mình muốn gì; tôi không xin phép bất kỳ ai."],
+        ["imaginationlec","ngoai","Nghe nó, đọc thuộc nó, ghi nhớ nó là chưa đủ. Chúng ta phải áp dụng nó, vì chúng ta là quyền lực vận hành."],
+        ["mentaldiets","xong","Nói chuyện bên trong từ tiền đề mong muốn đã thành là cách tạo ra hoàn cảnh một cách có ý thức."],
+        ["mentaldiets","yen","Dấu hiệu đi theo sau, chúng không đi trước."],
+        ["persistent","buoc","Nếu ngày mai bạn rơi vào một trạng thái khác và nhớ ra câu chuyện này, bạn chỉ cần quay lại, đưa điều mình muốn trở lại thế giới của mình đúng như bạn muốn nó."],
+        ["perception","xong","Nếu bạn nhận thức được mong muốn của mình, nó tồn tại. Bạn không thể nhận thức một vật không tồn tại ở một cấp độ tưởng tượng nào đó."],
+        ["perception","ngoai","Đừng tin vào bất kỳ tồn tại nào ở bên ngoài! Ngay bây giờ, hãy quyết định trong chính mình thay đổi tận gốc thái độ của bạn đối với người khác, và tự thuyết phục mình rằng điều bạn tin là thật."],
+        ["pruning","guong","Mọi người trong thế giới đều bén rễ trong bạn, người đang nhìn ra và thấy thế giới ấy. Bất kỳ thay đổi nào mong muốn ở thế giới bên ngoài cũng chỉ có thể xảy ra nếu tôi thay đổi nguồn của điều mình đang thấy lớn lên trong thế giới của mình."],
+        ["pruning","bat","Bạn không chấp nhận bất cứ điều gì trên đời là cuối cùng, trừ khi nó khớp với hình mẫu lý tưởng bạn muốn thực hiện trong thế giới."],
+        ["potters","buoc","Tôi phải biết mình muốn trở thành gì và đưa ra quyết định đó, không sửa nó nhỏ lại. Giả sử nó là thật: tôi sẽ thấy thế giới thế nào, cảm thấy thế nào, nghe thấy gì?"],
+        ["potters","ngoai","Không có nơi nào bạn có thể đi để tách mình khỏi tưởng tượng của mình."],
+        ["soundinvest","buoc","Mọi thứ đều là BÂY GIỜ. Cái BÂY GIỜ tâm lý này, trạng thái tôi đang ở lúc này, không lùi vào quá khứ. Nó tiến vào tương lai của tôi."],
+        ["soundinvest","yen","Đừng chấp nhận bất kỳ tin đồn nào không góp phần làm mong muốn của bạn thành sự thật, dù nó có vẻ là sự thật hiển nhiên nhất trên đời. Không phải bằng phủ nhận, mà bằng thờ ơ hoàn toàn, không chấp nhận hoàn toàn, bạn quay sang điều mình ước đã nghe thay vì điều mình đã nghe."],
+        ["whoami","buoc","Bạn có phải là cái tên mình mang không? Không. Tên của bạn là một phần của hành trình hướng ra ngoài, đi vào trạng thái quên mất mình thật sự là ai."],
+        ["whoami","ngoai","Bạn được gọi để tự kiểm chứng quyền năng sáng tạo của mình, ngay cả khi bạn chưa nhận ra quyền năng của mình thật sự là ai."],
+        ["perfectimage","ngoai","Bạn không thể kéo mình ra khỏi trạng thái hiện tại bằng cách giật dây ở bên ngoài. Bạn phải điều chỉnh suy nghĩ trong tâm trí để xuất phát từ trạng thái mong muốn, tất cả ở trong chính bạn."],
+        ["perfectimage","buoc","Đa số chúng ta biết mình muốn gì, dựng nó trong mắt tâm trí, nhưng không bao giờ chiếm giữ nó. Chúng ta không bao giờ bước vào trạng thái và ở lại đó. Tôi gọi đó là dựng mãi, chiếm giữ bị hoãn."],
+        ["secondvision","xong","Tôi phải học cách thật sự sống trong thực tại của những trạng thái vô hình."],
+        ["secondvision","yen","Vậy đừng tranh cãi, hãy quyết định điều bạn muốn thay cho điều bạn đang có hay đang thấy. Khi tôi thay đổi bên trong, nó sẽ phải thay đổi bên ngoài."],
+        ["feelingsecret","yen","Đừng bao giờ nuôi một cảm giác không mong muốn, cũng đừng nghĩ đồng cảm về điều sai trái dưới bất kỳ hình dạng nào. Đừng ở lại với sự không hoàn hảo của chính mình hay của người khác."],
+        ["feelingsecret","xong","Bạn đã là điều bạn muốn trở thành rồi, và việc bạn từ chối tin điều này là lý do duy nhất bạn không thấy nó. Chúng ta không bao giờ tìm thấy điều mình muốn; chúng ta chỉ tìm thấy điều mình đang là."],
+        ["powerawareness","guong","Rời khỏi tấm gương và thay đổi gương mặt của bạn. Để thế giới yên và thay đổi quan niệm của bạn về chính mình."],
+        ["powerawareness","xong","Vì sự sáng tạo đã hoàn tất, điều bạn mong muốn đã tồn tại… Không phải thế giới thay đổi, mà là giả định của bạn thay đổi."],
+        ["awakened","bat","Sự thật phụ thuộc vào cường độ của tưởng tượng, không phụ thuộc vào sự kiện bên ngoài. Con người trở thành điều mình tưởng tượng. Anh ta có một lịch sử do chính mình quyết định."],
+        ["awakened","buoc","Hãy chọn khôn ngoan trạng thái bạn sẽ sống theo. Mọi trạng thái đều không có sức sống cho tới khi tưởng tượng hòa vào chúng."],
+        ["lawpromise","bat","Đừng cúi đầu trước mệnh lệnh của sự kiện và chấp nhận cuộc đời dựa trên thế giới bên ngoài. Hãy khẳng định quyền tối thượng của hành động tưởng tượng của bạn trên sự kiện. Giữ chặt lý tưởng của bạn trong tưởng tượng. Không gì có thể lấy nó khỏi bạn ngoài việc bạn không kiên trì tưởng tượng lý tưởng đã thành."],
+        ["lawpromise","buoc","Thay đổi cuộc đời nghĩa là thay đổi quá khứ. Nguyên nhân của bất kỳ điều xấu hiện tại nào cũng là những cảnh quá khứ chưa được sửa lại."],
+        ["outworld","buoc","Tương lai được quyết định bởi thái độ hơn là hành động. Nền tảng mà mọi thứ dựa trên đó là quan niệm của con người về chính mình… Thay đổi quan niệm về bản thân tự động thay đổi tương lai."],
+        ["outworld","xong","Giả định đánh thức điều nó khẳng định… Trải nghiệm cái kết sẽ tạo ra phương tiện."],
+        ["freedomall","guong","Thế giới là ý thức có điều kiện của tôi được khách quan hóa. Điều tôi cảm thấy và tin là thật về chính mình giờ được chiếu ra trong không gian thành thế giới của tôi. Thế giới — cái tôi được phản chiếu của tôi — luôn làm chứng cho trạng thái ý thức tôi đang sống trong đó."],
+        ["atcommand","buoc","Bạn không ra lệnh cho sự vật xuất hiện bằng lời nói hay những lời khẳng định lớn tiếng. Sự lặp lại vô ích như vậy thường là xác nhận điều ngược lại. Việc tuyên định luôn diễn ra trong ý thức."],
+        ["lawassumption","xong","Mong muốn của bạn không phải thứ bạn phải lao lực để làm thành. Nó là nhận ra điều bạn đã sở hữu rồi. Nó là giả định cảm giác mình đang là điều mình muốn trở thành."],
+        ["lawassumption","yen","Để gỡ tấm màn của giác quan, chúng ta không dùng nỗ lực lớn; thế giới khách quan biến mất khi chúng ta quay sự chú ý khỏi nó."],
+        ["consciousnessonly","yen","Kết quả cuối cùng, việc giả định của bạn thành khách quan, không phải chuyện bạn phải lo. Nó sẽ tự hiện ra khi bạn giả định ý thức mình đang là điều đó."],
+        ["secretimagining","bat","Không gì đứng giữa con người và sự thành tựu của giấc mơ của mình ngoài các sự kiện, mà sự kiện là sáng tạo của tưởng tượng. Nếu con người thay đổi tưởng tượng của mình, người ấy sẽ thay đổi các sự kiện."],
+        ["assumptionsfact","ngoai","Trong bạn có khả năng chiếm lấy một trạng thái mà không cần biết phương tiện nào sẽ được dùng để thực hiện cái kết ấy, và bạn giả định cảm giác mong muốn đã thành mà không cần có những tài năng người ta bảo bạn phải có mới làm được."],
+        ["thelaw","yen","Tôi không cần lo ai sẽ bước vào thế giới của mình để đóng vai này; họ sẽ đến hết. Họ buộc phải đến, vì câu chuyện ở đâu, các nhân vật cũng tụ về đó."],
+        ["northstrip","buoc","Tôi nói bạn có thể là người bạn muốn trở thành, và bạn không cần chuẩn bị gì ngoài mong muốn của mình."],
+        ["movementmind","buoc","Khi thức, bạn không di chuyển hơn gì lúc bạn di chuyển trên giường trong giấc ngủ. Tất cả đều là một chuyển động của tâm trí."],
+        ["bewish","guong","Khi chắc chắn về quan hệ giữa tâm trạng và hoàn cảnh trong đời mình, chúng ta đón nhận điều đến với mình. Chúng ta biết mọi điều mình gặp đều là một phần của chính mình. Khi tạo một đời sống mới, chúng ta phải bắt đầu từ đầu, bằng một thay đổi tâm trạng."],
+        ["affirmgreatness","xong","Một “bây giờ” mà lại ở “nơi khác” thì với chúng ta không có ý nghĩa tuyệt đối nào. Chúng ta chỉ nhận ra “bây giờ” khi nó đồng thời là “ở đây”. Khi cảm mình vào trạng thái mong muốn “ở đây” và “bây giờ”, chúng ta thật sự đã thay đổi tương lai của mình."],
+        ["brazen","buoc","Đừng thỏa hiệp. Biết chính xác mình muốn gì. Biết rồi thì giả định mình đã có nó."],
+        ["feeldeeply","xong","Ngày nào bạn cũng có thể nghĩ sẽ tuyệt vời thế nào nếu như — và chẳng bao giờ hành động. Nhưng nếu ngày nào bạn cũng cảm thấy nó tuyệt vời ngay bây giờ, nó sẽ thành thật."],
+        ["feeldeeply","buoc","Điều bạn cảm sâu sắc quan trọng hơn rất nhiều so với điều bạn đang nghĩ."],
+        ["byimagination","ngoai","Đừng đổ lỗi; chỉ quyết định."],
+        ["byimagination","ngoai","Con người chỉ bị giới hạn bởi sự yếu ớt của chú ý và sự nghèo nàn của tưởng tượng."],
+        ["eternalstates","guong","Nếu thiếu thốn đang có mặt trong thế giới của bạn, và bạn ngừng ý thức về nó bằng cách tưởng tượng dư dả, thiếu thốn biến mất."],
+        ["eternalstates","buoc","Bạn đã mượn thân thể vật lý cho những trải nghiệm mình đang có, nhưng bạn không phải là thân thể mình đang mặc."],
+        ["eternalstates","bat","Hãy thử nó trước khi phán xét nó. Tôi biết nó nghe không hợp lý, nhưng nó sẽ tự chứng minh trong thực hành, và khi đó thế giới nghĩ gì sẽ không còn quan trọng nữa."],
+        ["imagfulfills","bat","Nhưng khi biết nguyên lý này, bạn có thể phớt lờ hiện tại, không bị trói bởi những điều được gọi là sự thật của đời sống; bạn có thể tưởng tượng hiện tại như mình muốn nó là, và nuôi mình bằng mong muốn, thay vì bằng sự thiếu vắng của nó."],
+        ["imagfulfills","buoc","Ký ức về điều đã làm hay đã nói phải được thay bằng một điều khác, đến mức điều cũ không còn được nhớ nữa."],
+        ["imagfulfills","bat","Tưởng tượng sẽ tự hoàn thành chính nó, nên đừng tự giới hạn mình bởi bất cứ điều gì đang xảy ra lúc này, dù đó là gì đi nữa."],
+        ["largerventure","yen","Có những lúc điều khó nhất trên đời là không làm gì cả; và cũng có những lúc, điều duy nhất cần làm là không làm gì cả."],
+        ["identicalharvest","guong","Mỗi hành động tưởng tượng của bạn là gieo một hạt giống, và mùa gặt không gì khác hơn là chính hạt giống ấy được nhân lên."],
+        ["identicalharvest","ngoai","Đây là một nguyên lý, và sáng, trưa, tối, bạn và tôi đều đang vận hành nguyên lý này, chúng ta không thể ngừng lại. Nếu hôm nay thế giới trông hỗn loạn, nó hỗn loạn vì chính chúng ta, sức mạnh vận hành, đã làm nó thành như vậy."],
+        ["imagplusfaith","yen","Mơ mộng là sinh sôi; mơ mộng là sáng tạo. Khi mơ mộng, tôi đang gieo hạt. Tôi không cần phải căng lên mới thả được một hạt giống."],
+        ["howtouseimag","ngoai","Anh ta không quay lại làm một tấm gương phản chiếu đời sống nữa; từ đây trở đi, anh ta là người tác động lên đời sống."],
+        ["qa1948","buoc","Đừng chỉnh sửa giấc mơ của bạn; hãy nâng nó lên bằng cách làm nó đẹp hơn."],
+        ["qa1948","xong","Bạn không thể cứ tiếp tục muốn điều mình đã có rồi."],
+        ["steppicture","yen","Điều ta đã làm, ta đã làm rồi. Đừng làm gì nữa."],
+        ["steppicture","buoc","Với người chưa bước vào giấc mơ của mình, nó mờ như bóng — chỉ là một khả năng. Nhưng với người bước vào giấc mơ ấy, nó dường như là thực tại duy nhất."],
+        ["thesearch","yen","Mọi phẩm chất đều chết vì thiếu sự chú ý."],
+        ["primalstate","buoc","Con người, vì không biết đó chỉ là một trạng thái, tưởng mình chính là trạng thái ấy và không biết cách bước ra khỏi nó."],
+        ["powerlaw","bat","Hãy có niềm tin, vì niềm tin là lòng trung thành với thực tại chưa nhìn thấy của bạn."],
+        ["thesource","ngoai","Không gì thành hình mà không được một hành động tưởng tượng nâng đỡ, và không gì tồn tại tiếp nếu không được hành động ấy nâng đỡ."],
+        ["nofiction","ngoai","Tin tôi đi, không có hư cấu nào cả! Mọi ý nghĩ bạn nghĩ rồi sẽ thành hiện thực."],
+        ["nofiction","buoc","Khi tưởng tượng, bạn không nặn lại một món đồ gốm, mà nặn lại chính mình! Bạn đang di chuyển vào trong mong muốn của mình."],
+        ["wonderpower","xong","Tôi không còn dùng sức mạnh kỳ diệu này một cách nhẹ dạ nữa, vì tôi biết rằng sau khi đã tưởng tượng mong muốn của mình thành hiện thực — dù tôi có quên nó đi — tôi vẫn sẽ buộc phải trải nghiệm nó trong thế giới bóng ảnh này."],
+        ["whatareyoudoing","buoc","Bạn có đang nhớ lại lúc mình từng tưởng tượng điều gì lớn hơn những gì đang có không? Nếu vậy, bạn đang thú nhận rằng ngay lúc này mình không còn tưởng tượng mong muốn đã thành hiện thực nữa."],
+        ["whatareyoudoing","ngoai","Khi tưởng tượng, bạn có thể đưa người khác vào cảnh, nhưng đừng nghĩ theo hướng tác động họ. Hãy chỉ nghĩ đến sự rõ ràng của hình dạng cái kết."],
+        ["thinkingfourth","buoc","Chúng ta là sinh vật của thói quen, và thói quen làm ta mù hẳn trước điều lẽ ra ta phải thấy; nhưng thói quen không phải là luật."],
+        ["faithfortune","xong","Mong muốn của bạn là lời giải cho vấn đề của bạn. Khi mong muốn thành hiện thực, vấn đề tan biến."],
+        ["supremedominion","ngoai","Bạn làm chủ mọi ý tưởng trong tâm trí mình. Bạn thật sự có quyền chọn từ chối hay chấp nhận chúng."],
+        ["supremedominion","ngoai","Không một thứ gì trên đời là của tôi có thể bị lấy khỏi tôi, trừ khi chính tôi rời khỏi trạng thái nơi thứ tôi yêu sống đời sống tự nhiên của nó."],
+        ["threeprops","buoc","Mong thay đổi chỉ nhờ thời gian trôi qua là đỉnh cao của sự dại dột, vì điều cần một trạng thái ý thức để tạo ra hiệu quả thì không thể có hiệu quả nếu thiếu trạng thái ý thức ấy."],
+        ["meditation","ngoai","Thiền là giáo dục ý chí, vì khi ý chí và tưởng tượng xung đột, tưởng tượng luôn thắng."],
+        ["meditation","buoc","Mọi thiền định cuối cùng đều kết thúc ở người nghĩ, và người ấy nhận ra mình chính là điều mình đã hình dung."],
+        ["imaginingcreates","buoc","Hãy đánh mất mình trong trạng thái mới, trong khi thế giới bên ngoài tạm thời vẫn y nguyên."],
+        ["artofdying","bat","Tôi phải học cách buông điều giác quan ra lệnh, “phát điên” và đầu hàng điều chỉ là một giấc mơ."],
+        ["fourfoldvision","ngoai","Tưởng tượng là quyền năng sáng tạo có thể khiến điều chưa có trở thành có. Nó cũng có thể khiến điều đang có trở thành không có; vậy nên nó không chỉ tạo ra, mà còn hủy tạo."],
+        ["realbeliefs","yen","Nếu tôi thật sự tin rằng tưởng tượng tạo ra thực tại, tôi đã không thể lo lắng — vì lo lắng chỉ là gọi lên điều mình sợ trong thế giới này. Lo lắng cũng là một hành động tưởng tượng."],
+        ["nobarrier","xong","Một hành động tưởng tượng chứa ngay trong chính nó sức mạnh để tự hoàn thành."],
+        ["nobarrier","bat","Chính tôi đã trao tính thật cho bức tường, nên tôi mới không đi xuyên qua được."],
+        ["selfabandonment","buoc","Bạn sẽ không bao giờ tạo ra bất cứ điều gì nếu đã không yêu nó — không bao giờ! Vì đã yêu nó, chúng ta trao trọn chính mình cho điều mình yêu và thật sự trở thành nó."],
+        ["yoursfortaking","ngoai","Ai rồi cũng phải đứng về một phía: tưởng tượng tạo ra thực tại, và bơi hay chìm cùng ý niệm ấy."],
+        ["creativepower","ngoai","Mọi hiệu ứng được gọi là tự nhiên trong thế giới này đều có nguyên nhân tưởng tượng, không phải nguyên nhân tự nhiên. Nguyên nhân tự nhiên chỉ là vẻ bề ngoài; nó là ảo tưởng của trí nhớ đang phai của ta."],
+        ["truth1951","guong","Quan niệm của ta về chính mình quyết định khung cảnh đời ta. Ta luôn là cai ngục của chính mình. Những cánh cửa nhà tù ta tưởng đã đóng thật ra đang khép hờ — chờ ta nhìn thấy sự thật."],
+        ["irememberwhen","buoc","Khi đang ở trong một trạng thái mà bạn không còn muốn biểu hiện nữa, hãy dịch chuyển bên trong bằng cách khẳng định: “Tôi nhớ khi mình từng ở trong một trạng thái mình không thích.” Nếu bạn còn nhớ được nó, bạn không còn ở trong nó nữa. Thay vào đó, bạn đang nhận thức trạng thái mới của mình như một sự thật khách quan ở hiện tại."],
+        ["youdare","xong","Tôi đơn giản phớt lờ mọi sự kiện của đời sống — mọi điều lý trí ra lệnh, mọi điều giác quan ra lệnh — và dám giả định tôi là người đàn ông, hay người phụ nữ, mà tôi muốn trở thành. Vậy là tôi không còn muốn trở thành nó nữa. Tôi là nó! Và tôi bước đi trong giả định rằng tôi là nó."],
+        ["occupant","ngoai","Đừng xin ai giúp bạn; cứ chiếm giữ trạng thái mình mong muốn, một cách có ý thức, không còn vô thức như trước nữa."],
+        ["loveendureth","buoc","Hãy yêu một trạng thái đến mức chết đi với mọi trạng thái khác."],
+        ["fawcetts","ngoai","Những điều này chỉ để chứng minh rằng bạn có thể sáng tạo. Đừng lạc mất mình trong thứ mình tạo ra. Quay lại và tạo thêm nữa."],
+        ["awakeningfaith","ngoai","Đừng để ai làm bạn thấy mình nhỏ bé. Họ có thể thử, nhưng chỉ làm được nếu bạn đã thấy mình nhỏ bé từ trước."],
+        ["heartdreamer","xong","Nó sẽ xuất hiện tự nhiên đến mức bạn dễ ghi công cho phương tiện được dùng, thay vì hành động tưởng tượng đã tạo ra nó. Thế giới sẽ nói đằng nào nó cũng xảy ra; nhưng tôi nói với bạn: nó đã không xảy ra, vì tưởng tượng tạo ra thực tại."],
+        ["enterdream","buoc","Không có điều gì không ở đây và ngay bây giờ, sẵn sàng để bạn bước vào và trở thành một với nó."],
+        ["enterdream","ngoai","Vũ trụ sống trong bạn. Nó không có sự sống ở bên ngoài. Nó là của bạn để làm cho sống động, để dừng lại, để buông ra, rồi lại dừng lại."],
+        ["spherewithin","ngoai","Bước vào thế giới này, bạn đã mang theo tất cả những gì mình có, hoặc có thể có. Thế giới này quá nghèo để tạo ra dù chỉ một hạt giống."],
+        ["preexistence","bat","Thế giới này không kết thúc ở điểm giác quan của tôi ngừng ghi nhận nó."],
+        ["powerfulwords","guong","Con người trong những khoảnh khắc nhàn rỗi nói đủ điều. Rồi người ấy gặt lấy nó mà không nhận ra mùa gặt của chính mình."],
+        ["trueforgiveness","buoc","Nếu học cách phân biệt trạng thái ý thức với người đang chiếm giữ nó, bạn có thể tha thứ cho mọi người. Bằng cách nào? Bằng cách đồng nhất người bạn muốn tha thứ với lý tưởng người ấy đã không thực hiện được."],
+        ["mysterylife","ngoai","Không ai có thể phản bội bạn ngoài chính bạn, vì không ai biết bí mật của bạn ngoài chính bạn!"],
+        ["falsehood","bat","Một lời nói dối, nếu cứ giữ mãi, sẽ thành sự thật."],
+        ["innertalking","bat","Điều tôi nghe bằng tai trong phải được đặt trên điều tôi nghe bằng tai ngoài; tai ngoài phải xác nhận điều tôi đã nghe bên trong."],
+        ["artimagining","buoc","Sức mạnh của một hành động tưởng tượng nằm ở điều nó hàm ý."],
+        ["artimagining","ngoai","Không điều gì có thể xảy đến với bạn, trừ khi trước hết bạn để nó xảy ra trong chính mình."],
+        ["humanimagination","ngoai","Bạn có thể đi đâu mà không còn khả năng tưởng tượng? Bỏ bạn vào ngục tối, tôi cũng không ngăn được bạn tưởng tượng."],
+        ["attachment","buoc","Mơ với cường độ đến mức nó xóa nhòa ánh sáng ban ngày, như ánh sáng ban ngày thường xóa nhòa giấc mơ."],
+        ["memorylec","guong","Sự sống tưởng như độc lập với nhận thức của bạn về chúng thật ra không ở đó. Sự sống nằm trọn trong bạn, trong một hoạt động của tưởng tượng của chính bạn."],
+        ["moodfuture","guong","Mọi tiền đề đều quyết định kết cục, vì mọi cái kết đều chạy đúng về điểm khởi đầu của nó."],
+        ["rearrangemind","buoc","Người giàu, người nghèo, người ăn xin, kẻ trộm không phải những tâm trí khác nhau, mà chỉ là những cách sắp xếp khác nhau của cùng một tâm trí."],
+        ["rearrangemind","buoc","Bạn sắp xếp lại tâm trí không phải bằng học hành hay nỗ lực nào cả. Nó đơn giản chỉ là một giả định."],
+        ["endsultimate","xong","Chính cái kết trao ý nghĩa cho mọi điều đi trước nó."],
+        ["endsultimate","yen","Khi chạm tới cái kết, và cái kết bất ngờ ập đến với tôi, toàn bộ sự việc thành tựu, tôi sẽ thấy mọi thứ đều đã đúng trật tự. Mọi thứ đều đúng trật tự."],
+        ["strongimagination","ngoai","Tôi không nói về tưởng tượng của mình như một thứ ở bên ngoài mà tôi đang điều khiển. Đó là thực tại của tôi. Tôi hoàn toàn là tưởng tượng."],
+        ["invisiblelec","bat","Cái “bạn” vô hình này thật hơn rất nhiều so với cái “bạn” hữu hình."],
+        ["dweller","yen","Chỉ điều không có quyền sống mới phải chết, và chỉ điều không có quyền tồn tại mới phải bị chấm dứt."],
+        ["worldstage","yen","Đừng phán xét vở kịch khi vở kịch chưa xong."],
+        ["stormcalm","ngoai","Cơn bão là do mình tự tạo, và sự yên bình, tĩnh lặng cũng do mình tự tạo."],
+        ["stormcalm","bat","Nếu tôi biết mình là ai, bạn gọi tôi là gì cũng được, gọi bằng bất cứ tên nào trên đời. Với tôi, điều đó chẳng khác gì cả."],
+        ["statevision","xong","Tôi không biết nó sẽ thành hình bằng cách nào, hay khi nào; tôi chỉ biết khi tưởng tượng được nâng lên trạng thái thị kiến, việc đã xong."],
+        ["testyourselves","ngoai","Ai muốn đắm mình trong tự thương hại thì cứ để họ. Bạn không được yêu cầu thử thách người khác, mà thử thách chính mình. Bạn không cần chứng minh với ai khác, chỉ với chính mình."],
+        ["creationfaith","buoc","Thay vì gọi một thứ từ hư không, bạn chỉ sắp xếp lại điều đã có sẵn, cho tới khi nó hàm ý điều bạn muốn."],
+        ["imagrealman","buoc","Bạn lấy một kịch bản và viết nó… bạn không thích điều mình thấy, vậy bạn viết lại nó cho tới khi thích đúng điều mình thấy."],
+        ["closingsummary","buoc","Bạn phải ăn nó, không chỉ nghe nó; bạn phải sống theo nó."],
+        ["mentaldiets","guong","Người khác chỉ vang lại điều ta thì thầm với họ trong bí mật."],
+        ["thesearch","ngoai","Mọi điều ta làm, nếu không kèm một thay đổi ý thức, chỉ là sự sắp xếp lại bề mặt một cách vô ích."],
+        ["awakened","bat","Nơi con người giác quan tự nhiên thấy một nụ hoa, tưởng tượng thấy một đóa hồng đã nở trọn."],
+        ["feelingsecret","buoc","Thay đổi cảm giác là thay đổi vận mệnh."],
+        ["powerawareness","ngoai","Thế giới chuyển động bằng một sự tất yếu không động cơ. Nó không có động cơ riêng, mà buộc phải biểu hiện quan niệm của bạn."],
+        ["outworld","buoc","Vào mọi khoảnh khắc của đời mình, trước mặt ta luôn là lựa chọn sẽ chọn tương lai nào trong nhiều tương lai."],
+        ["pruning","buoc","Không gì phải vứt bỏ, không một thứ gì trên đời bạn có thể vứt bỏ vì nó tồn tại mãi mãi, nhưng nó có thể được cắt tỉa và làm cho khớp với hình mẫu lý tưởng."],
+        ["yoursfortaking","xong","Nhận ra sự thật này sẽ biến bạn từ người cố làm cho nó thành thật thành người nhận ra nó vốn đã thật."],
+        ["cup","buoc","Tình yêu tách khỏi tưởng tượng là cái chết vĩnh cửu. Tôi sẽ giữ anh ấy trong trạng thái ấy mãi mãi, bằng tình yêu, trừ khi tôi biết cách dùng tưởng tượng của mình."],
+        ["occupant","yen","Dù kết quả chưa đến ngay và mọi thứ trông như không còn hy vọng, hãy nhớ: không có gì là không còn hy vọng; nó chỉ là một trạng thái, như mọi thứ khác trong thế giới này."],
+        ["summary","bat","Sự thật không phụ thuộc vào sự kiện, mà vào cường độ của tưởng tượng. Hồ sơ thật là ký ức của tôi."],
+        ["believein","ngoai","Bạn không cần phải tử tế, tốt lành hay khôn ngoan, vì mọi điều đều có thể với bạn khi bạn tin điều mình đang tưởng tượng là thật."],
+        ["qa1970","ngoai","Nếu một người không dùng tưởng tượng của chính mình, nó có thể bị người khác dùng thay cho anh ta. Và nếu tôi giam tưởng tượng của mình trong giác quan và chỉ trong điều lý trí cho phép — thì tôi sẽ chẳng bao giờ vận dụng được nó."],
+        ["feeldeeply","xong","Sau khi đã phủ ngập mình trong cảm giác ấy, bạn đã gửi nó đi trên đường của nó và không thể lấy lại nữa."],
+        ["steppicture","guong","Khoảnh khắc hiện tại của tôi không thật sự đang lùi vào quá khứ; nó đang tiến vào tương lai để đối diện với tôi, nhưng tôi đã quên mất nó."],
+        ["believe","yen","Bạn không cần phải xây nó. Bạn giữ lấy tầm nhìn. Những người sẽ xây, họ sẽ xây, nhưng bạn sẽ sở hữu nó."],
+        ["ultimatesense","bat","Hãy học cách tự lắc mình thoát khỏi điều thế giới tin là thực tại duy nhất."]
+      ];
+      var QUOTES = RAW.map(function (r, i) {
+        var lec = LECTURES[r[0]];
+        return { id: i + 1, lectureKey: r[0], lecture: lec.name, date: lec.date, url: lec.url, topic: r[1], text: r[2] };
+      });
+
+      var state = {
+        query: "",
+        topic: "all", /* all | fav | topic key */
+        lecture: "all",
+        mode: "cards", /* cards | reader */
+        favs: {},
+        readPos: 0,
+        fontStep: 0
+      };
+      var FONT_SIZES = [0.95, 1.0, 1.07, 1.15, 1.24, 1.34];
+      state.fontStep = 2;
+
+      var els = {
+        search: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        chips: document.getElementById("topicChips"),
+        lectureSelect: document.getElementById("lectureSelect"),
+        countLine: document.getElementById("countLine"),
+        grid: document.getElementById("grid"),
+        cardsView: document.getElementById("cardsView"),
+        readerView: document.getElementById("readerView"),
+        readerCard: document.getElementById("readerCard"),
+        emptyView: document.getElementById("emptyView"),
+        modeCards: document.getElementById("modeCards"),
+        modeReader: document.getElementById("modeReader"),
+        sidebar: document.getElementById("sidebar"),
+        btnSidebarOpen: document.getElementById("btnSidebarOpen"),
+        btnSidebarHide: document.getElementById("btnSidebarHide"),
+        sidebarBackdrop: document.getElementById("sidebarBackdrop"),
+        filterDot: document.getElementById("filterDot"),
+        fontDown: document.getElementById("fontDown"),
+        fontUp: document.getElementById("fontUp"),
+        toast: document.getElementById("toast")
+      };
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function normalize(s) {
+        return String(s).toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d").replace(/\s+/g, " ").trim();
+      }
+      QUOTES.forEach(function (q) {
+        q._search = normalize(q.text + " " + q.lecture + " " + TOPICS[q.topic]);
+      });
+
+      function filtered() {
+        var q = normalize(state.query);
+        return QUOTES.filter(function (item) {
+          if (state.topic === "fav" && !state.favs[item.id]) return false;
+          if (state.topic !== "all" && state.topic !== "fav" && item.topic !== state.topic) return false;
+          if (state.lecture !== "all" && item.lectureKey !== state.lecture) return false;
+          if (q && item._search.indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+      function favCount() {
+        return Object.keys(state.favs).filter(function (k) { return state.favs[k]; }).length;
+      }
+
+      var ICON = {
+        heart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>',
+        heartLine: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4.7 15.9 2.6 11.4C1.2 8.4 3 5 6.2 5c2 0 3.5 1.1 4.4 2.5l1.4 2 1.4-2C14.3 6.1 15.8 5 17.8 5c3.2 0 5 3.4 3.6 6.4C19.3 15.9 12 20.5 12 20.5z"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+        external: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>',
+        sparkle: '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12C10.8 16.8 7.2 13.2 0 12 7.2 10.8 10.8 7.2 12 0z"/></svg>'
+      };
+
+      function actionsHTML(q) {
+        var fav = !!state.favs[q.id];
+        return '<div class="card-actions">' +
+          '<button type="button" class="action-btn" data-copy="' + q.id + '" aria-label="Copy câu ' + q.id + '">' + ICON.copy + '<span>Copy câu</span></button>' +
+          '<button type="button" class="action-btn' + (fav ? " fav-on" : "") + '" data-fav="' + q.id + '" aria-pressed="' + fav + '" aria-label="' + (fav ? "Bỏ yêu thích câu " : "Yêu thích câu ") + q.id + '"><span class="heart-ic">' + (fav ? ICON.heart : ICON.heartLine) + '</span><span>' + (fav ? "Đã thương" : "Thương câu này") + '</span></button>' +
+          '<a class="action-btn" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Mở bài giảng gốc ' + esc(q.lecture) + ' ở tab mới">' + ICON.external + '<span>Bài gốc</span></a>' +
+          "</div>";
+      }
+      function cardHTML(q) {
+        return '<article class="card" id="card-' + q.id + '">' +
+          '<div class="card-top"><span class="topic-tag">' + ICON.sparkle + esc(TOPICS[q.topic]) + '</span>' +
+          '<span class="card-num">Câu ' + q.id + "/" + QUOTES.length + "</span></div>" +
+          '<span class="quote-mark" aria-hidden="true">“</span>' +
+          '<p class="quote-text">' + esc(q.text) + "</p>" +
+          '<div class="card-meta"><div class="lecture-name">' + esc(q.lecture) + '</div>' +
+          '<div class="lecture-date">' + esc(q.date) + "</div></div>" +
+          actionsHTML(q) +
+          "</article>";
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, 2400);
+      }
+
+      function copyQuote(q, btn) {
+        var text = "“" + q.text + "”\n— Neville Goddard, " + q.lecture + " (" + q.date + ")";
+        function done() {
+          toast("Đã copy câu " + q.id + " rồi chị");
+          if (btn) {
+            var old = btn.innerHTML;
+            btn.classList.add("copied");
+            btn.innerHTML = ICON.check + "<span>Đã copy</span>";
+            setTimeout(function () { btn.classList.remove("copied"); btn.innerHTML = old; }, 1800);
+          }
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("Chị bấm giữ vào câu để copy giúp em nha"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      }
+
+      function buildChips() {
+        var counts = {};
+        QUOTES.forEach(function (q) { counts[q.topic] = (counts[q.topic] || 0) + 1; });
+        var html = "";
+        html += chipHTML("all", "Tất cả", QUOTES.length, false);
+        Object.keys(TOPICS).forEach(function (k) { html += chipHTML(k, TOPICS[k], counts[k] || 0, false); });
+        html += chipHTML("fav", "Yêu thích", favCount(), true);
+        els.chips.innerHTML = html;
+      }
+      function chipHTML(key, label, n, isFav) {
+        var pressed = state.topic === key;
+        return '<button type="button" class="chip" data-topic="' + key + '" aria-pressed="' + pressed + '">' +
+          (isFav ? '<span class="heart-ic">' + ICON.heart + "</span>" : "") +
+          esc(label) + ' <span class="n">' + n + "</span></button>";
+      }
+
+      function buildLectureSelect() {
+        var seen = [], counts = {};
+        QUOTES.forEach(function (q) {
+          if (!counts[q.lectureKey]) { counts[q.lectureKey] = 0; seen.push(q.lectureKey); }
+          counts[q.lectureKey]++;
+        });
+        var html = '<option value="all">Tất cả bài giảng (' + seen.length + " bài)</option>";
+        seen.forEach(function (k) {
+          html += '<option value="' + k + '">' + esc(LECTURES[k].name) + " · " + esc(LECTURES[k].date) + " (" + counts[k] + " câu)</option>";
+        });
+        els.lectureSelect.innerHTML = html;
+        els.lectureSelect.value = state.lecture;
+      }
+
+      function updateFilterBadge() {
+        var active = !!state.query || state.topic !== "all" || state.lecture !== "all" ||
+          state.mode !== "cards" || state.fontStep !== 2;
+        els.filterDot.classList.toggle("show", active);
+        els.btnSidebarOpen.setAttribute("aria-label",
+          active ? "Mở thanh bên (đang lọc khác mặc định)" : "Mở thanh bên");
+      }
+
+      function render(keepReaderPos) {
+        var list = filtered();
+        if (!keepReaderPos) state.readPos = 0;
+        if (state.readPos >= list.length) state.readPos = Math.max(0, list.length - 1);
+        if (state.readPos < 0) state.readPos = 0;
+
+        buildChips();
+        updateFilterBadge();
+        els.modeCards.setAttribute("aria-pressed", state.mode === "cards" ? "true" : "false");
+        els.modeReader.setAttribute("aria-pressed", state.mode === "reader" ? "true" : "false");
+        els.searchClear.classList.toggle("show", !!state.query);
+
+        if (list.length === 0) {
+          els.countLine.innerHTML = "Đang hiện <b>0 / " + QUOTES.length + "</b> câu";
+          els.cardsView.classList.add("hidden");
+          els.readerView.classList.add("hidden");
+          els.emptyView.classList.remove("hidden");
+          return;
+        }
+        els.emptyView.classList.add("hidden");
+        els.countLine.innerHTML = "Đang hiện <b>" + list.length + " / " + QUOTES.length + "</b> câu" +
+          (state.topic === "fav" ? " chị thương" : "") +
+          (state.mode === "reader" ? " · chị đang đọc câu <b>" + (state.readPos + 1) + "/" + list.length + "</b>" : "");
+
+        if (state.mode === "cards") {
+          els.readerView.classList.add("hidden");
+          els.cardsView.classList.remove("hidden");
+          els.grid.innerHTML = list.map(cardHTML).join("");
+        } else {
+          els.cardsView.classList.add("hidden");
+          els.readerView.classList.remove("hidden");
+          renderReader(list);
+        }
+      }
+
+      function renderReader(list) {
+        var q = list[state.readPos];
+        els.readerCard.innerHTML =
+          '<div class="reader-pos">Câu ' + (state.readPos + 1) + " / " + list.length +
+          ' &nbsp;·&nbsp; số ' + q.id + " trong " + QUOTES.length + " câu</div>" +
+          '<span class="topic-tag">' + ICON.sparkle + esc(TOPICS[q.topic]) + "</span>" +
+          '<span class="quote-mark" aria-hidden="true">“</span>' +
+          '<p class="quote-text">' + esc(q.text) + "</p>" +
+          '<div class="reader-meta"><div class="lecture-name">' + esc(q.lecture) + "</div>" +
+          '<div class="lecture-date">' + esc(q.date) + "</div></div>" +
+          '<div class="reader-actions">' +
+          actionsHTML(q).replace('class="card-actions"', 'style="display:contents"') +
+          "</div>";
+        els.readerCard.classList.remove("pop");
+        void els.readerCard.offsetWidth;
+        els.readerCard.classList.add("pop");
+      }
+
+      function goReader(pos) {
+        var list = filtered();
+        if (!list.length) return;
+        state.readPos = ((pos % list.length) + list.length) % list.length;
+        state.mode = "reader";
+        render(true);
+      }
+      function randomQuote() {
+        var list = filtered();
+        if (!list.length) {
+          clearFilters(false);
+          list = filtered();
+        }
+        var idx = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && state.mode === "reader" && idx === state.readPos) {
+          idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+        }
+        goReader(idx);
+        if (window.innerWidth <= 820) setSidebar(false);
+        toast("Câu này cho chị nè");
+        var y = els.readerView.getBoundingClientRect().top + window.pageYOffset - 16;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+      function clearFilters(rerender) {
+        state.query = ""; state.topic = "all"; state.lecture = "all"; state.readPos = 0;
+        els.search.value = ""; els.lectureSelect.value = "all";
+        if (rerender !== false) render();
+      }
+
+      /* Events */
+      els.search.addEventListener("input", function () {
+        state.query = els.search.value;
+        render();
+      });
+      els.searchClear.addEventListener("click", function () {
+        state.query = ""; els.search.value = ""; render(); els.search.focus();
+      });
+      els.chips.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-topic]");
+        if (!btn) return;
+        state.topic = btn.getAttribute("data-topic");
+        render();
+      });
+      els.lectureSelect.addEventListener("change", function () {
+        state.lecture = els.lectureSelect.value;
+        render();
+      });
+      /* Thanh bên: desktop đẩy nội dung, điện thoại trượt phủ kèm nền mờ */
+      var sidebarOpen = window.innerWidth > 820;
+      function setSidebar(open, moveFocus) {
+        sidebarOpen = !!open;
+        document.body.classList.toggle("sidebar-open", sidebarOpen);
+        document.body.classList.toggle("sidebar-hidden", !sidebarOpen);
+        els.sidebar.setAttribute("aria-hidden", sidebarOpen ? "false" : "true");
+        if ("inert" in els.sidebar) els.sidebar.inert = !sidebarOpen;
+        els.btnSidebarOpen.setAttribute("aria-expanded", sidebarOpen ? "true" : "false");
+        els.btnSidebarHide.setAttribute("aria-expanded", sidebarOpen ? "true" : "false");
+        els.sidebarBackdrop.hidden = !(sidebarOpen && window.innerWidth <= 820);
+        document.body.style.overflow = (sidebarOpen && window.innerWidth <= 820) ? "hidden" : "";
+        if (moveFocus) {
+          if (sidebarOpen) els.btnSidebarHide.focus();
+          else els.btnSidebarOpen.focus();
+        } else if (!sidebarOpen && els.sidebar.contains(document.activeElement)) {
+          els.btnSidebarOpen.focus();
+        }
+      }
+      els.btnSidebarOpen.addEventListener("click", function () { setSidebar(true, true); });
+      els.btnSidebarHide.addEventListener("click", function () { setSidebar(false, true); });
+      els.sidebarBackdrop.addEventListener("click", function () { setSidebar(false, true); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && sidebarOpen) setSidebar(false, true);
+      });
+      window.addEventListener("resize", function () {
+        els.sidebarBackdrop.hidden = !(sidebarOpen && window.innerWidth <= 820);
+        document.body.style.overflow = (sidebarOpen && window.innerWidth <= 820) ? "hidden" : "";
+      });
+      els.modeCards.addEventListener("click", function () { state.mode = "cards"; render(true); if (window.innerWidth <= 820) setSidebar(false); });
+      els.modeReader.addEventListener("click", function () { state.mode = "reader"; render(true); if (window.innerWidth <= 820) setSidebar(false); });
+      document.getElementById("btnRandom").addEventListener("click", randomQuote);
+      document.getElementById("btnClearFilters").addEventListener("click", function () { clearFilters(true); });
+      document.getElementById("btnPrev").addEventListener("click", function () { goReader(state.readPos - 1); });
+      document.getElementById("btnNext").addEventListener("click", function () { goReader(state.readPos + 1); });
+      document.getElementById("btnShuffle").addEventListener("click", function () {
+        var list = filtered();
+        if (list.length < 2) return;
+        var idx = state.readPos;
+        while (idx === state.readPos) idx = Math.floor(Math.random() * list.length);
+        goReader(idx);
+      });
+
+      document.addEventListener("click", function (e) {
+        var copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn) {
+          var q1 = QUOTES[parseInt(copyBtn.getAttribute("data-copy"), 10) - 1];
+          if (q1) copyQuote(q1, copyBtn);
+          return;
+        }
+        var favBtn = e.target.closest("[data-fav]");
+        if (favBtn) {
+          var id = parseInt(favBtn.getAttribute("data-fav"), 10);
+          state.favs[id] = !state.favs[id];
+          toast(state.favs[id] ? "Đã thương câu " + id + " rồi chị" : "Đã bỏ thương câu " + id);
+          render(true);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (state.mode !== "reader") return;
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); goReader(state.readPos + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); goReader(state.readPos - 1); }
+      });
+
+      var touchX = null, touchY = null;
+      els.readerCard.addEventListener("touchstart", function (e) {
+        touchX = e.changedTouches[0].clientX;
+        touchY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      els.readerCard.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        touchX = null; touchY = null;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          goReader(state.readPos + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      function applyFont() {
+        document.documentElement.style.setProperty("--quote-size", FONT_SIZES[state.fontStep] + "rem");
+        els.fontDown.disabled = state.fontStep <= 0;
+        els.fontUp.disabled = state.fontStep >= FONT_SIZES.length - 1;
+        updateFilterBadge();
+      }
+      els.fontDown.addEventListener("click", function () {
+        if (state.fontStep > 0) { state.fontStep--; applyFont(); }
+      });
+      els.fontUp.addEventListener("click", function () {
+        if (state.fontStep < FONT_SIZES.length - 1) { state.fontStep++; applyFont(); }
+      });
+
+      buildLectureSelect();
+      applyFont();
+      setSidebar(window.innerWidth > 820);
+      render();
+    </script>
+  </body>
+</html>
